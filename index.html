@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Djemal — LinkedIn Content for Founders</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ── TOKENS ─────────────────────────────────────── */
+:root {
+  --white:      #ffffff;
+  --off:        #f7f6f4;
+  --slate:      #4a5568;
+  --slate-dark: #2d3748;
+  --slate-mid:  #718096;
+  --slate-light:#e2e8f0;
+  --slate-pale: #f0f2f5;
+  --text:       #1a202c;
+  --muted:      #718096;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans:  'Figtree', system-ui, sans-serif;
+  --ease: cubic-bezier(.16,1,.3,1);
+  --ease-out: cubic-bezier(.22,1,.36,1);
+}
+
+/* ── RESET ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--sans);
+  background: var(--white);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+img { max-width: 100%; display: block; }
+
+/* ── SCROLLBAR ───────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: var(--slate-light); }
+
+/* ── PAGE TRANSITION VEIL ────────────────────────── */
+#veil {
+  position: fixed;
+  inset: 0;
+  background: var(--white);
+  z-index: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .28s var(--ease);
+}
+#veil.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── NAV ─────────────────────────────────────────── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: 64px;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s;
+}
+#nav.scrolled { border-bottom-color: var(--slate-light); }
+
+.nav-brand {
+  font-family: var(--serif);
+  font-size: 20px;
+  letter-spacing: .05em;
+  color: var(--text);
+  cursor: pointer;
+  transition: letter-spacing .4s var(--ease);
+}
+.nav-brand:hover { letter-spacing: .12em; }
+
+.nav-links {
+  display: flex; gap: 32px; list-style: none;
+}
+.nav-links button {
+  font-size: 12px; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted);
+  transition: color .2s;
+  position: relative; padding-bottom: 2px;
+}
+.nav-links button::after {
+  content: ''; position: absolute;
+  left: 0; bottom: 0; right: 0;
+  height: 1px; background: var(--slate);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.nav-links button:hover { color: var(--text); }
+.nav-links button:hover::after { transform: scaleX(1); }
+
+.nav-pill {
+  background: var(--slate-dark);
+  color: var(--white);
+  padding: 10px 22px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  border-radius: 2px;
+  transition: background .2s, transform .15s;
+}
+.nav-pill:hover { background: var(--slate); }
+.nav-pill:active { transform: scale(0.97); }
+
+.hamburger {
+  display: none; flex-direction: column;
+  gap: 5px; width: 24px; cursor: pointer;
+}
+.hamburger span {
+  display: block; height: 1.5px;
+  background: var(--text);
+  transition: transform .35s var(--ease), opacity .25s, width .35s var(--ease);
+  border-radius: 1px;
+  transform-origin: center;
+}
+/* Hamburger → X */
+.hamburger.active span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* ── MOBILE MENU ─────────────────────────────────── */
+#mob-menu {
+  display: flex;
+  position: fixed; inset: 0; top: 64px;
+  background: var(--white); z-index: 190;
+  flex-direction: column; align-items: center;
+  justify-content: center; gap: 48px;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-16px);
+  transition:
+    visibility 0s .4s,
+    opacity .4s var(--ease),
+    transform .4s var(--ease);
+}
+#mob-menu.open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    visibility 0s,
+    opacity .4s var(--ease),
+    transform .4s var(--ease);
+}
+#mob-menu button {
+  font-family: var(--serif);
+  font-size: 42px; color: var(--text);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .35s var(--ease), transform .35s var(--ease), color .2s;
+}
+#mob-menu button:hover { color: var(--slate); }
+#mob-menu.open button { opacity: 1; transform: none; }
+#mob-menu.open button:nth-child(1) { transition-delay: .06s; }
+#mob-menu.open button:nth-child(2) { transition-delay: .12s; }
+#mob-menu.open button:nth-child(3) { transition-delay: .18s; }
+#mob-menu.open button:nth-child(4) { transition-delay: .24s; }
+
+/* ── PAGES ───────────────────────────────────────── */
+.page { display: none; }
+.page.on { display: block; }
+
+/* ── HERO ────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  padding-top: 64px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--white);
+  position: relative; overflow: hidden;
+}
+
+.hero-inner {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 80px 40px 60px;
+  position: relative; z-index: 2;
+}
+
+/* Watermark — parallax via JS */
+.hero-wm {
+  position: absolute;
+  font-family: var(--serif);
+  font-size: clamp(140px, 22vw, 280px);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(74,85,104,.06);
+  letter-spacing: -.03em;
+  user-select: none; pointer-events: none;
+  white-space: nowrap;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 1;
+  will-change: transform;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--slate);
+  border: 1px solid var(--slate-light);
+  padding: 7px 16px; border-radius: 100px;
+  margin-bottom: 36px;
+  animation: fadeUp .8s var(--ease) both;
+}
+.hero-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--slate);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(.8); }
+}
+
+.hero-h1 {
+  font-family: var(--serif);
+  font-size: clamp(52px, 8vw, 112px);
+  font-weight: 400; line-height: 1.02;
+  letter-spacing: -.02em;
+  margin-bottom: 28px;
+  animation: fadeUpBlur .9s .1s var(--ease) both;
+}
+.hero-h1 em { font-style: italic; color: var(--slate); }
+
+.hero-p {
+  font-size: 15px; color: var(--muted);
+  line-height: 1.75; max-width: 440px;
+  font-weight: 300; margin-bottom: 52px;
+  animation: fadeUp 1s .25s var(--ease) both;
+}
+
+.hero-actions {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 1s .38s var(--ease) both;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(24px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+@keyframes fadeUpBlur {
+  from { opacity:0; transform: translateY(20px); filter: blur(6px); }
+  to   { opacity:1; transform: translateY(0); filter: blur(0); }
+}
+
+/* Scroll indicator */
+.hero-scroll {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 10px;
+  padding-bottom: 40px;
+  font-size: 9px; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--slate-light);
+  animation: scrollBob 2.5s 1.2s infinite both;
+  z-index: 2;
+}
+.hero-scroll-bar {
+  width: 1px; height: 52px;
+  background: linear-gradient(to bottom, var(--slate-light), transparent);
+}
+@keyframes scrollBob {
+  0%,100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(8px); opacity: .6; }
+}
+
+/* ── STAT STRIP ──────────────────────────────────── */
+.stat-strip {
+  background: var(--slate-dark);
+  color: var(--white);
+  display: flex; justify-content: center;
+  flex-wrap: wrap; gap: 0;
+  overflow: hidden;
+}
+.stat-cell {
+  flex: 1; min-width: 160px;
+  padding: 40px 32px; text-align: center;
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+.stat-cell:last-child { border-right: none; }
+.stat-n {
+  font-family: var(--serif);
+  font-size: 48px; line-height: 1;
+  margin-bottom: 8px;
+  display: block;
+}
+.stat-l {
+  font-size: 10px; letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.45); font-weight: 500;
+}
+
+/* ── SECTION BASE ────────────────────────────────── */
+.sec { padding: 112px 40px; }
+.sec-pale { background: var(--slate-pale); }
+.sec-slate { background: var(--slate-dark); color: var(--white); }
+
+.sec-eye {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--slate); margin-bottom: 18px;
+}
+.sec-slate .sec-eye { color: rgba(255,255,255,.4); }
+
+.sec-h {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.5vw, 60px);
+  font-weight: 400; line-height: 1.08;
+  letter-spacing: -.02em;
+  max-width: 640px; margin-bottom: 64px;
+}
+.sec-h em { font-style: italic; color: var(--slate); }
+.sec-slate .sec-h em { color: rgba(255,255,255,.6); }
+.center { text-align: center; }
+.center .sec-h { margin-left: auto; margin-right: auto; }
+
+/* ── HOW IT WORKS ────────────────────────────────── */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 2px;
+  background: var(--slate-light);
+  border: 1px solid var(--slate-light);
+}
+.step-card {
+  background: var(--white);
+  padding: 48px 36px;
+  transition: background .2s, transform .3s var(--ease);
+}
+.step-card:hover { background: var(--slate-pale); transform: translateY(-3px); }
+.step-no {
+  font-family: var(--serif);
+  font-size: 72px; line-height: 1;
+  color: var(--slate-light);
+  margin-bottom: 28px; display: block;
+  transition: color .3s;
+}
+.step-card:hover .step-no { color: var(--slate-light); }
+.step-title {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  margin-bottom: 14px; color: var(--slate-dark);
+}
+.step-desc {
+  font-size: 13px; color: var(--muted);
+  line-height: 1.8; font-weight: 300;
+}
+
+/* ── SAMPLE POST ─────────────────────────────────── */
+.showcase {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+  max-width: 1100px; margin: 0 auto;
+}
+.post-card {
+  background: var(--white);
+  border: 1px solid var(--slate-light);
+  border-radius: 4px;
+  padding: 36px;
+  box-shadow: 0 4px 32px rgba(74,85,104,.08);
+  position: relative;
+  transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out);
+}
+.post-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(74,85,104,.14);
+}
+.post-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: var(--slate);
+  border-radius: 4px 4px 0 0;
+}
+.post-top {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 20px;
+}
+.post-av {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--slate-pale);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 18px;
+  color: var(--slate);
+}
+.post-nm { font-size: 13px; font-weight: 600; }
+.post-ro { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.post-body {
+  font-size: 13px; line-height: 1.9;
+  color: #374151; font-weight: 300;
+}
+.post-body p { margin-bottom: 12px; }
+.post-body p:last-child { margin-bottom: 0; }
+.post-foot {
+  margin-top: 20px; padding-top: 16px;
+  border-top: 1px solid var(--slate-light);
+  display: flex; gap: 20px;
+  font-size: 11px; color: var(--muted);
+}
+
+.showcase-text .sec-eye { margin-bottom: 18px; }
+.showcase-title {
+  font-family: var(--serif);
+  font-size: clamp(30px,3.5vw,48px);
+  font-weight: 400; line-height: 1.12;
+  letter-spacing: -.01em; margin-bottom: 20px;
+}
+.showcase-title em { font-style: italic; color: var(--slate); }
+.showcase-desc {
+  font-size: 14px; color: var(--muted);
+  line-height: 1.8; font-weight: 300;
+  margin-bottom: 36px;
+}
+
+/* ── QUOTE ───────────────────────────────────────── */
+.quote-sec {
+  padding: 120px 40px;
+  background: var(--slate-dark);
+  text-align: center;
+  overflow: hidden;
+}
+.quote-mark {
+  font-family: var(--serif);
+  font-size: 80px; line-height: .6;
+  color: rgba(255,255,255,.12);
+  margin-bottom: 24px;
+}
+.quote-text {
+  font-family: var(--serif);
+  font-size: clamp(22px,3vw,38px);
+  font-style: italic; font-weight: 400;
+  color: var(--white); line-height: 1.45;
+  max-width: 780px; margin: 0 auto 28px;
+}
+.quote-attr {
+  font-size: 10px; letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.35); font-weight: 500;
+}
+
+/* ── CTA SEC ─────────────────────────────────────── */
+.cta-sec {
+  padding: 160px 40px;
+  background: var(--off);
+  text-align: center;
+}
+.cta-h {
+  font-family: var(--serif);
+  font-size: clamp(44px,6vw,88px);
+  font-weight: 400; line-height: 1.05;
+  letter-spacing: -.02em; margin-bottom: 20px;
+}
+.cta-h em { font-style: italic; color: var(--slate); }
+.cta-sub {
+  font-size: 14px; color: var(--muted);
+  margin-bottom: 48px; letter-spacing: .04em;
+}
+
+/* ── BUTTONS ─────────────────────────────────────── */
+.btn {
+  display: inline-block;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase;
+  padding: 15px 34px;
+  border-radius: 2px;
+  transition: all .2s var(--ease);
+  cursor: pointer;
+}
+.btn:active { transform: scale(0.97); }
+.btn-dark {
+  background: var(--slate-dark);
+  color: var(--white);
+  border: 1px solid var(--slate-dark);
+}
+.btn-dark:hover { background: var(--slate); border-color: var(--slate); }
+.btn-out {
+  background: transparent;
+  color: var(--slate-dark);
+  border: 1px solid var(--slate-dark);
+}
+.btn-out:hover { background: var(--slate-dark); color: var(--white); }
+.btn-white {
+  background: var(--white); color: var(--slate-dark);
+  border: 1px solid var(--white);
+}
+.btn-white:hover { background: var(--off); }
+
+/* ── SERVICES PAGE ───────────────────────────────── */
+.page-hero {
+  min-height: 52vh; padding-top: 64px;
+  display: flex; align-items: flex-end;
+  padding-bottom: 72px;
+  padding-left: 40px; padding-right: 40px;
+}
+.page-hero-slate { background: var(--slate-dark); color: var(--white); }
+.page-hero-off { background: var(--off); }
+
+.page-h {
+  font-family: var(--serif);
+  font-size: clamp(48px,7vw,96px);
+  font-weight: 400; line-height: 1.02;
+  letter-spacing: -.025em; max-width: 800px;
+}
+.page-h em { font-style: italic; }
+.page-hero-slate .page-h em { color: rgba(255,255,255,.55); }
+
+.page-sub {
+  margin-top: 20px; font-size: 14px;
+  color: rgba(255,255,255,.5); max-width: 420px;
+  line-height: 1.7; font-weight: 300;
+}
+
+/* Packages */
+.pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap: 2px; background: var(--slate-light);
+}
+.pkg {
+  background: var(--white); padding: 56px 44px;
+  position: relative;
+  transition: background .2s, transform .35s var(--ease);
+}
+.pkg:hover { background: var(--slate-pale); }
+.pkg-feat {
+  background: var(--slate-dark); color: var(--white);
+}
+.pkg-feat:hover { background: #2a3545; }
+
+.pkg-badge {
+  display: inline-block;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 100px;
+  margin-bottom: 36px;
+  background: var(--slate-pale); color: var(--slate);
+}
+.pkg-feat .pkg-badge { background: rgba(255,255,255,.12); color: rgba(255,255,255,.7); }
+
+.pkg-tier {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 10px;
+}
+.pkg-feat .pkg-tier { color: rgba(255,255,255,.35); }
+
+.pkg-price {
+  font-family: var(--serif);
+  font-size: 60px; line-height: 1;
+  margin-bottom: 6px;
+}
+.pkg-feat .pkg-price { color: var(--white); }
+
+.pkg-cadence {
+  font-size: 11px; color: var(--muted);
+  margin-bottom: 28px; letter-spacing: .04em;
+}
+.pkg-feat .pkg-cadence { color: rgba(255,255,255,.35); }
+
+.pkg-desc {
+  font-size: 13px; color: var(--muted);
+  line-height: 1.75; margin-bottom: 32px;
+  font-weight: 300;
+}
+.pkg-feat .pkg-desc { color: rgba(255,255,255,.5); }
+
+.pkg-list { list-style: none; margin-bottom: 44px; }
+.pkg-item {
+  font-size: 12px; color: var(--slate-dark);
+  padding: 11px 0; border-bottom: 1px solid var(--slate-light);
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 400; letter-spacing: .01em;
+}
+.pkg-item::before { content: '—'; color: var(--slate-light); flex-shrink: 0; }
+.pkg-feat .pkg-item { color: rgba(255,255,255,.75); border-color: rgba(255,255,255,.08); }
+.pkg-feat .pkg-item::before { color: rgba(255,255,255,.2); }
+
+.pkg-cta {
+  display: block; text-align: center;
+  padding: 13px 20px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  border: 1px solid var(--slate-dark);
+  color: var(--slate-dark); background: transparent;
+  transition: all .2s var(--ease); border-radius: 2px;
+  cursor: pointer;
+}
+.pkg-cta:hover { background: var(--slate-dark); color: var(--white); }
+.pkg-cta:active { transform: scale(0.97); }
+.pkg-feat .pkg-cta { border-color: var(--white); color: var(--white); }
+.pkg-feat .pkg-cta:hover { background: var(--white); color: var(--slate-dark); }
+
+/* Process list */
+.process { max-width: 660px; margin: 0 auto; }
+.p-item {
+  display: flex; gap: 40px;
+  padding: 36px 0; border-bottom: 1px solid var(--slate-light);
+}
+.p-item:first-child { border-top: 1px solid var(--slate-light); }
+.p-n {
+  font-family: var(--serif); font-size: 13px;
+  color: var(--slate-light); flex-shrink: 0; padding-top: 2px;
+}
+.p-title {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  margin-bottom: 8px; color: var(--slate-dark);
+}
+.p-desc {
+  font-size: 13px; color: var(--muted);
+  line-height: 1.8; font-weight: 300;
+}
+
+/* ── ABOUT PAGE ──────────────────────────────────── */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start;
+  max-width: 1100px; margin: 0 auto;
+}
+.about-body {
+  font-size: 15px; color: var(--muted);
+  line-height: 1.85; font-weight: 300;
+  margin-bottom: 20px;
+}
+.about-img {
+  background: var(--slate-pale);
+  aspect-ratio: 3/4;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 96px;
+  color: var(--slate-light);
+  border-radius: 2px;
+  position: relative;
+  transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out);
+}
+.about-img:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 64px rgba(74,85,104,.12);
+}
+.about-img-cap {
+  position: absolute; bottom: 20px; left: 20px;
+  font-size: 10px; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+.cred-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 2px; background: var(--slate-light);
+  margin-top: 60px;
+}
+.cred {
+  background: var(--white); padding: 28px 24px;
+  transition: background .2s, transform .3s var(--ease);
+}
+.cred:hover { background: var(--slate-pale); transform: translateY(-2px); }
+.cred-t {
+  font-size: 9px; font-weight: 600;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px;
+}
+.cred-v {
+  font-family: var(--serif); font-size: 17px;
+  font-weight: 400; line-height: 1.4; color: var(--slate-dark);
+}
+
+/* ── CONTACT PAGE ────────────────────────────────── */
+.contact-split {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 64px);
+}
+.contact-l {
+  background: var(--slate-dark); color: var(--white);
+  padding: 100px 64px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.contact-h {
+  font-family: var(--serif);
+  font-size: clamp(36px,4vw,60px);
+  font-weight: 400; line-height: 1.1;
+  margin-bottom: 28px;
+}
+.contact-h em { font-style: italic; color: rgba(255,255,255,.5); }
+.contact-desc {
+  font-size: 13px; color: rgba(255,255,255,.45);
+  line-height: 1.85; margin-bottom: 56px; font-weight: 300;
+}
+.detail { margin-bottom: 24px; }
+.detail-l {
+  font-size: 9px; font-weight: 600;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(255,255,255,.25); margin-bottom: 5px;
+}
+.detail-v {
+  font-size: 14px; color: var(--white); font-weight: 300;
+}
+
+.contact-r {
+  background: var(--off);
+  padding: 100px 64px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+
+.f-group { margin-bottom: 28px; }
+.f-label {
+  display: block; font-size: 9px; font-weight: 600;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 9px;
+  transition: color .2s;
+}
+.f-group:focus-within .f-label { color: var(--slate-dark); }
+.f-in {
+  width: 100%; background: transparent;
+  border: none; border-bottom: 1px solid var(--slate-light);
+  padding: 10px 0; font-family: var(--sans);
+  font-size: 14px; color: var(--text);
+  font-weight: 300; outline: none;
+  transition: border-color .25s;
+  -webkit-appearance: none; border-radius: 0;
+}
+.f-in:focus { border-bottom-color: var(--slate-dark); }
+textarea.f-in { resize: none; height: 90px; }
+
+.f-submit {
+  width: 100%; padding: 15px;
+  background: var(--slate-dark); color: var(--white);
+  font-family: var(--sans); font-size: 11px;
+  font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; border: none;
+  border-radius: 2px; cursor: pointer;
+  transition: background .2s, transform .15s; margin-top: 8px;
+}
+.f-submit:hover { background: var(--slate); }
+.f-submit:active { transform: scale(0.98); }
+
+/* ── FOOTER ──────────────────────────────────────── */
+footer {
+  background: var(--slate-dark); color: var(--white);
+  padding: 40px;
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 16px;
+}
+.f-brand {
+  font-family: var(--serif); font-size: 18px;
+  letter-spacing: .06em;
+  transition: letter-spacing .4s var(--ease);
+}
+.f-brand:hover { letter-spacing: .12em; }
+.f-copy {
+  font-size: 10px; color: rgba(255,255,255,.3);
+  letter-spacing: .08em;
+}
+.f-link {
+  font-size: 10px; letter-spacing: .15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.4);
+  transition: color .2s; cursor: pointer;
+  position: relative; padding-bottom: 2px;
+}
+.f-link::after {
+  content: ''; position: absolute;
+  left: 0; bottom: 0; right: 0;
+  height: 1px; background: rgba(255,255,255,.6);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.f-link:hover { color: var(--white); }
+.f-link:hover::after { transform: scaleX(1); }
+
+/* ── REVEAL SYSTEM ───────────────────────────────── */
+/* Base reveal — up */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity .7s var(--ease),
+    transform .7s var(--ease);
+  transition-delay: calc(var(--stagger, 0) * 0.08s);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* Reveal from left */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-28px);
+  transition:
+    opacity .75s var(--ease),
+    transform .75s var(--ease);
+  transition-delay: calc(var(--stagger, 0) * 0.08s);
+}
+.reveal-left.in { opacity: 1; transform: none; }
+
+/* Reveal from right */
+.reveal-right {
+  opacity: 0;
+  transform: translateX(28px);
+  transition:
+    opacity .75s var(--ease),
+    transform .75s var(--ease);
+  transition-delay: calc(var(--stagger, 0) * 0.08s);
+}
+.reveal-right.in { opacity: 1; transform: none; }
+
+/* Scale reveal */
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity .8s var(--ease),
+    transform .8s var(--ease);
+  transition-delay: calc(var(--stagger, 0) * 0.08s);
+}
+.reveal-scale.in { opacity: 1; transform: scale(1); }
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+@media (max-width: 860px) {
+  #nav { padding: 0 20px; }
+  .nav-links, .nav-pill { display: none; }
+  .hamburger { display: flex; }
+  .sec { padding: 72px 20px; }
+  .showcase { grid-template-columns: 1fr; gap: 48px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-img { display: none; }
+  .cred-grid { grid-template-columns: 1fr 1fr; }
+  .contact-split { grid-template-columns: 1fr; }
+  .contact-l, .contact-r { padding: 64px 20px; }
+  .page-hero { padding-left: 20px; padding-right: 20px; padding-bottom: 48px; }
+  .pkg-grid { grid-template-columns: 1fr; }
+  footer { padding: 28px 20px; flex-direction: column; text-align: center; }
+  .hero-inner { padding: 60px 20px 40px; }
+  .stat-strip { gap: 0; }
+  .stat-cell { min-width: 140px; }
+  .hero-wm { font-size: clamp(80px,28vw,200px); }
+}
+@media (max-width: 480px) {
+  .cred-grid { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; align-items: center; }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE TRANSITION VEIL -->
+<div id="veil"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand" onclick="go('home')">Djemal</div>
+  <ul class="nav-links">
+    <li><button onclick="go('home')">Home</button></li>
+    <li><button onclick="go('services')">Services</button></li>
+    <li><button onclick="go('about')">About</button></li>
+    <li><button onclick="go('contact')">Contact</button></li>
+  </ul>
+  <button class="nav-pill" onclick="go('contact')">Free Sample Post</button>
+  <div class="hamburger" id="hbg" onclick="toggleMob()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mob-menu">
+  <button onclick="go('home');toggleMob()">Home</button>
+  <button onclick="go('services');toggleMob()">Services</button>
+  <button onclick="go('about');toggleMob()">About</button>
+  <button onclick="go('contact');toggleMob()">Contact</button>
+</div>
+
+<!-- ════════════════ HOME ════════════════ -->
+<div class="page on" id="pg-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-wm" id="hero-wm">DJEMAL</div>
+    <div class="hero-inner">
+      <div class="hero-tag">
+        <div class="hero-dot"></div>
+        LinkedIn Content · London
+      </div>
+      <h1 class="hero-h1">
+        Your LinkedIn,<br><em>on autopilot.</em>
+      </h1>
+      <p class="hero-p">You answer 10 questions once a month. We write 12 posts in your voice and schedule everything automatically. You never have to think about LinkedIn again.</p>
+      <div class="hero-actions">
+        <button class="btn btn-dark" onclick="go('contact')">Get a Free Sample Post</button>
+        <button class="btn btn-out" onclick="go('services')">See Pricing</button>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-bar"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stat-strip">
+    <div class="stat-cell reveal">
+      <span class="stat-n">12</span>
+      <div class="stat-l">Posts per month</div>
+    </div>
+    <div class="stat-cell reveal">
+      <span class="stat-n">15</span>
+      <div class="stat-l">Minutes of your time</div>
+    </div>
+    <div class="stat-cell reveal">
+      <span class="stat-n">3×</span>
+      <div class="stat-l">Posts per week</div>
+    </div>
+    <div class="stat-cell reveal">
+      <span class="stat-n">0</span>
+      <div class="stat-l">Words you write</div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <section class="sec">
+    <div style="max-width:1100px;margin:0 auto">
+      <p class="sec-eye reveal">How it works</p>
+      <h2 class="sec-h reveal">Four steps to a LinkedIn that <em>runs itself</em></h2>
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <span class="step-no">01</span>
+          <h3 class="step-title">Answer 10 Questions</h3>
+          <p class="step-desc">We send you a short form once a month. Your stories, opinions, and lessons in your own words. Takes 15 minutes.</p>
+        </div>
+        <div class="step-card reveal">
+          <span class="step-no">02</span>
+          <h3 class="step-title">We Write Everything</h3>
+          <p class="step-desc">12 posts written in your exact voice. Personal stories, hot takes, industry insights, lessons. Every format different.</p>
+        </div>
+        <div class="step-card reveal">
+          <span class="step-no">03</span>
+          <h3 class="step-title">You Approve</h3>
+          <p class="step-desc">Review in a clean Google Doc. Suggest any changes. We revise until it sounds exactly like you.</p>
+        </div>
+        <div class="step-card reveal">
+          <span class="step-no">04</span>
+          <h3 class="step-title">Posts Go Live Automatically</h3>
+          <p class="step-desc">Three posts a week at peak engagement times. Scheduled. Automatic. You do nothing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample post -->
+  <section class="sec sec-pale">
+    <div class="showcase">
+      <div class="showcase-text">
+        <p class="sec-eye reveal">Sample work</p>
+        <h2 class="showcase-title reveal">Posts that sound like <em>you,</em> not like AI</h2>
+        <p class="showcase-desc reveal">Every post comes from your real stories and experiences. Founders consistently tell us it sounds more like them than anything they write themselves.</p>
+        <button class="btn btn-dark reveal" onclick="go('contact')">Get Your Free Sample</button>
+      </div>
+      <div class="post-card reveal-scale">
+        <div class="post-top">
+          <div class="post-av">N</div>
+          <div>
+            <div class="post-nm">Nick Guth</div>
+            <div class="post-ro">Co-Founder, Clara · London</div>
+          </div>
+        </div>
+        <div class="post-body">
+          <p>I almost walked away from Clara six months in.</p>
+          <p>We had the technology working. The time saving was real. Clinics could see it with their own eyes.</p>
+          <p>And still they said no.</p>
+          <p>Not because the product was bad. Because healthcare runs on trust. And trust takes time.</p>
+          <p>Patience is not weakness. It is the strategy.</p>
+          <p>Clara is still here. And the clinics that said no six months ago are now calling us back.</p>
+        </div>
+        <div class="post-foot">
+          <span>847 impressions</span>
+          <span>34 reactions</span>
+          <span>8 comments</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="quote-sec">
+    <div class="quote-mark reveal">&#8220;</div>
+    <p class="quote-text reveal">I was spending hours stressing about LinkedIn. Now I answer a few questions and it just happens. My profile has never looked better.</p>
+    <p class="quote-attr reveal">Founder · London Tech Startup</p>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-sec">
+    <p class="sec-eye reveal" style="color:var(--slate)">No commitment</p>
+    <h2 class="cta-h reveal">Your first post is <em>free.</em></h2>
+    <p class="cta-sub reveal">See the quality before you spend a penny.</p>
+    <button class="btn btn-dark reveal" onclick="go('contact')">Claim Your Free Post</button>
+  </section>
+
+  <footer>
+    <div class="f-brand">Djemal</div>
+    <div class="f-copy">© 2026 Djemal. All rights reserved.</div>
+    <div class="f-link" onclick="go('contact')">Get in touch</div>
+  </footer>
+
+</div>
+
+<!-- ════════════════ SERVICES ════════════════ -->
+<div class="page" id="pg-services">
+
+  <div class="page-hero page-hero-slate">
+    <div>
+      <p class="sec-eye" style="color:rgba(255,255,255,.35);margin-bottom:16px">Pricing</p>
+      <h1 class="page-h" style="color:var(--white)">Simple.<br><em>Transparent.</em></h1>
+      <p class="page-sub">One service. Two price points. No hidden fees. Your first post is always free.</p>
+    </div>
+  </div>
+
+  <div class="pkg-grid">
+    <div class="pkg reveal">
+      <div class="pkg-badge">Starter</div>
+      <p class="pkg-tier">First Month</p>
+      <div class="pkg-price">£300</div>
+      <p class="pkg-cadence">one time payment</p>
+      <p class="pkg-desc">Try the full service with no long term commitment. See exactly what we deliver before deciding to continue.</p>
+      <ul class="pkg-list">
+        <li class="pkg-item">12 LinkedIn posts in your voice</li>
+        <li class="pkg-item">Delivered in a clean Google Doc</li>
+        <li class="pkg-item">Dated and ready to post</li>
+        <li class="pkg-item">Unlimited revisions</li>
+        <li class="pkg-item">Delivered within 5 days</li>
+      </ul>
+      <button class="pkg-cta" onclick="go('contact')">Get Started</button>
+    </div>
+
+    <div class="pkg pkg-feat reveal">
+      <div class="pkg-badge">Most Popular</div>
+      <p class="pkg-tier">Monthly Retainer</p>
+      <div class="pkg-price">£500</div>
+      <p class="pkg-cadence">per month · cancel anytime</p>
+      <p class="pkg-desc">Full autopilot. Posts write themselves, schedule themselves, go live automatically. You do nothing.</p>
+      <ul class="pkg-list">
+        <li class="pkg-item">12 LinkedIn posts in your voice</li>
+        <li class="pkg-item">Automatic scheduling via Buffer</li>
+        <li class="pkg-item">3 posts per week at peak times</li>
+        <li class="pkg-item">Monthly performance check in</li>
+        <li class="pkg-item">Unlimited revisions</li>
+        <li class="pkg-item">Priority 3 day turnaround</li>
+      </ul>
+      <button class="pkg-cta" onclick="window.open('https://buy.stripe.com/3cIaEZa0s2Vkgo505IfYY01','_blank')">Pay Now — £500</button>
+    </div>
+
+    <div class="pkg reveal">
+      <div class="pkg-badge">Free</div>
+      <p class="pkg-tier">Sample Post</p>
+      <div class="pkg-price">£0</div>
+      <p class="pkg-cadence">no commitment · no card</p>
+      <p class="pkg-desc">Not sure yet? Get one post written in your voice completely free. No credit card. No obligation whatsoever.</p>
+      <ul class="pkg-list">
+        <li class="pkg-item">1 LinkedIn post in your voice</li>
+        <li class="pkg-item">Based on 3 quick questions</li>
+        <li class="pkg-item">Delivered within 24 hours</li>
+        <li class="pkg-item">Yours to post immediately</li>
+      </ul>
+      <button class="pkg-cta" onclick="go('contact')">Claim Free Post</button>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div style="max-width:700px;margin:0 auto">
+      <p class="sec-eye reveal">The process</p>
+      <h2 class="sec-h reveal">What happens after <em>you pay</em></h2>
+      <div class="process">
+        <div class="p-item reveal-left">
+          <span class="p-n">01</span>
+          <div>
+            <h3 class="p-title">You Answer 10 Questions</h3>
+            <p class="p-desc">We send a short form covering your story, lessons, opinions, and what is going on in your business. Takes 15 minutes. No writing skill required.</p>
+          </div>
+        </div>
+        <div class="p-item reveal-left">
+          <span class="p-n">02</span>
+          <div>
+            <h3 class="p-title">We Write 12 Posts</h3>
+            <p class="p-desc">Every post uses a different format. Personal story, controversial opinion, numbered list, industry observation, customer result and more. No two posts feel the same.</p>
+          </div>
+        </div>
+        <div class="p-item reveal-left">
+          <span class="p-n">03</span>
+          <div>
+            <h3 class="p-title">You Approve</h3>
+            <p class="p-desc">Everything delivered in a clean Google Doc with dates. Read through, suggest any changes, confirm. We revise until you are completely happy.</p>
+          </div>
+        </div>
+        <div class="p-item reveal-left">
+          <span class="p-n">04</span>
+          <div>
+            <h3 class="p-title">Posts Go Live Automatically</h3>
+            <p class="p-desc">On the monthly retainer we schedule everything via Buffer. Three posts per week at 9am on Monday, Wednesday, and Friday. You never touch anything.</p>
+          </div>
+        </div>
+        <div class="p-item reveal-left">
+          <span class="p-n">05</span>
+          <div>
+            <h3 class="p-title">We Repeat Every Month</h3>
+            <p class="p-desc">New questions. New posts. Same seamless process. Your LinkedIn stays consistent and active month after month without you lifting a finger.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-sec">
+    <p class="sec-eye reveal" style="color:var(--slate)">Zero risk</p>
+    <h2 class="cta-h reveal">Start with a <em>free post.</em></h2>
+    <p class="cta-sub reveal">See the quality before spending anything.</p>
+    <button class="btn btn-dark reveal" onclick="go('contact')">Get Your Free Post</button>
+  </section>
+
+  <footer>
+    <div class="f-brand">Djemal</div>
+    <div class="f-copy">© 2026 Djemal. All rights reserved.</div>
+    <div class="f-link" onclick="go('contact')">Get in touch</div>
+  </footer>
+
+</div>
+
+<!-- ════════════════ ABOUT ════════════════ -->
+<div class="page" id="pg-about">
+
+  <div class="page-hero page-hero-off" style="padding-top:140px;padding-bottom:80px">
+    <div>
+      <p class="sec-eye" style="color:var(--slate);margin-bottom:16px">About</p>
+      <h1 class="page-h" style="color:var(--text)">Built by a founder,<br><em style="color:var(--slate)">for founders.</em></h1>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="about-grid">
+      <div>
+        <p class="about-body reveal">My name is Dylan Djemal. I am 17 years old and based in London. I started Djemal because I kept hearing the same thing from every founder I spoke to — they knew LinkedIn mattered, they just never had the time to show up consistently.</p>
+        <p class="about-body reveal">I trade gold independently, completed work experience at Centrica Energy in Marble Arch, and am part of Future Leaders UK. I understand what it means to be building something serious while managing everything else life throws at you.</p>
+        <p class="about-body reveal">Djemal exists to remove LinkedIn from your to do list permanently. You focus on building your company. I make sure the world sees it.</p>
+        <div class="reveal" style="margin-top:36px;display:flex;gap:14px;flex-wrap:wrap">
+          <button class="btn btn-dark" onclick="go('contact')">Work With Me</button>
+          <button class="btn btn-out" onclick="go('services')">See Pricing</button>
+        </div>
+        <div class="cred-grid">
+          <div class="cred reveal">
+            <p class="cred-t">Work Experience</p>
+            <p class="cred-v">Centrica Energy · London</p>
+          </div>
+          <div class="cred reveal">
+            <p class="cred-t">Programme</p>
+            <p class="cred-v">Future Leaders UK</p>
+          </div>
+          <div class="cred reveal">
+            <p class="cred-t">Certification</p>
+            <p class="cred-v">J.P. Morgan Investment Banking</p>
+          </div>
+          <div class="cred reveal">
+            <p class="cred-t">Achievement</p>
+            <p class="cred-v">Physics Olympiad Gold · 82%</p>
+          </div>
+          <div class="cred reveal">
+            <p class="cred-t">Independent Business</p>
+            <p class="cred-v">Gold Trader · XAU/USD</p>
+          </div>
+          <div class="cred reveal">
+            <p class="cred-t">LinkedIn</p>
+            <p class="cred-v">676 Followers · 500+ Connections</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-img reveal-scale">
+        D
+        <span class="about-img-cap">Dylan Djemal · London · 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-sec">
+    <div class="quote-mark reveal">&#8220;</div>
+    <p class="quote-text reveal">The youngest person I have ever hired for anything. Also the most impressive. The posts are genuinely indistinguishable from something I would write myself.</p>
+    <p class="quote-attr reveal">London Founder · Early Client</p>
+  </section>
+
+  <section class="cta-sec">
+    <p class="sec-eye reveal" style="color:var(--slate)">Let's talk</p>
+    <h2 class="cta-h reveal">Your first post is <em>on me.</em></h2>
+    <p class="cta-sub reveal">No pitch. Just a free post to show you what is possible.</p>
+    <button class="btn btn-dark reveal" onclick="go('contact')">Get Your Free Post</button>
+  </section>
+
+  <footer>
+    <div class="f-brand">Djemal</div>
+    <div class="f-copy">© 2026 Djemal. All rights reserved.</div>
+    <div class="f-link" onclick="go('contact')">Get in touch</div>
+  </footer>
+
+</div>
+
+<!-- ════════════════ CONTACT ════════════════ -->
+<div class="page" id="pg-contact">
+  <div style="padding-top:64px">
+    <div class="contact-split">
+      <div class="contact-l reveal-left">
+        <p class="sec-eye" style="color:rgba(255,255,255,.25);margin-bottom:20px">Contact</p>
+        <h1 class="contact-h">Let's get your<br><em>first post written.</em></h1>
+        <p class="contact-desc">Fill in the form and I will write you one LinkedIn post completely free within 24 hours. No commitment. No credit card. Just a post written in your voice.</p>
+        <div class="detail">
+          <p class="detail-l">LinkedIn</p>
+          <p class="detail-v">Dylan Djemal</p>
+        </div>
+        <div class="detail">
+          <p class="detail-l">Location</p>
+          <p class="detail-v">London, England</p>
+        </div>
+        <div class="detail">
+          <p class="detail-l">Response time</p>
+          <p class="detail-v">Within 24 hours</p>
+        </div>
+        <div class="detail">
+          <p class="detail-l">First post</p>
+          <p class="detail-v">Always free. No strings.</p>
+        </div>
+      </div>
+      <div class="contact-r reveal-right">
+        <p class="sec-eye" style="margin-bottom:36px">Get your free sample post</p>
+        <div id="cform">
+          <div class="f-group">
+            <label class="f-label">Your Name</label>
+            <input class="f-in" type="text" id="fn" placeholder="First Last">
+          </div>
+          <div class="f-group">
+            <label class="f-label">Your Company</label>
+            <input class="f-in" type="text" id="fc" placeholder="Company name">
+          </div>
+          <div class="f-group">
+            <label class="f-label">What does your company do?</label>
+            <textarea class="f-in" id="fw" placeholder="We help..."></textarea>
+          </div>
+          <div class="f-group">
+            <label class="f-label">One lesson building your business taught you</label>
+            <textarea class="f-in" id="fl" placeholder="The biggest thing I learned was..."></textarea>
+          </div>
+          <div class="f-group">
+            <label class="f-label">One mistake you see in your industry</label>
+            <textarea class="f-in" id="fm" placeholder="Most founders..."></textarea>
+          </div>
+          <button class="f-submit" onclick="submitF()">Send — Get My Free Post</button>
+        </div>
+        <div id="csuccess" style="display:none;padding:60px 0;text-align:center">
+          <p style="font-family:var(--serif);font-size:36px;margin-bottom:12px">Thank you.</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8">Your free post will be ready within 24 hours. I will reach out on LinkedIn shortly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-brand">Djemal</div>
+    <div class="f-copy">© 2026 Djemal. All rights reserved.</div>
+    <div class="f-link" onclick="go('contact')">Get in touch</div>
+  </footer>
+</div>
+
+<script>
+// ── PAGE ROUTING ──────────────────────────────────
+const pages = { home:'pg-home', services:'pg-services', about:'pg-about', contact:'pg-contact' };
+const veil = document.getElementById('veil');
+
+function go(id) {
+  veil.classList.add('show');
+  setTimeout(() => {
+    // Switch page
+    Object.values(pages).forEach(p => {
+      const el = document.getElementById(p);
+      el.classList.remove('on');
+      // Reset reveals so animations replay on each visit
+      el.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(r => {
+        r.classList.remove('in');
+      });
+    });
+    document.getElementById(pages[id]).classList.add('on');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.getElementById('mob-menu').classList.remove('open');
+    document.getElementById('hbg').classList.remove('active');
+    addStagger();
+    // Fade veil back out
+    setTimeout(() => {
+      veil.classList.remove('show');
+      setTimeout(runReveals, 60);
+    }, 50);
+  }, 280);
+}
+
+// ── NAV SCROLL ────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+  parallaxWm();
+}, { passive: true });
+
+// ── MOBILE MENU ───────────────────────────────────
+function toggleMob() {
+  document.getElementById('mob-menu').classList.toggle('open');
+  document.getElementById('hbg').classList.toggle('active');
+}
+
+// ── STAGGER ASSIGNMENT ────────────────────────────
+function addStagger() {
+  const maps = [
+    { parent: '.steps-grid',  child: '.step-card' },
+    { parent: '.pkg-grid',    child: '.pkg' },
+    { parent: '.cred-grid',   child: '.cred' },
+    { parent: '.process',     child: '.p-item' },
+    { parent: '.stat-strip',  child: '.stat-cell' },
+  ];
+  maps.forEach(({ parent, child }) => {
+    document.querySelectorAll(parent).forEach(grid => {
+      grid.querySelectorAll(child).forEach((el, i) => {
+        el.style.setProperty('--stagger', i);
+      });
+    });
+  });
+}
+
+// ── REVEAL ON SCROLL ──────────────────────────────
+function runReveals() {
+  const sel = '.reveal:not(.in), .reveal-left:not(.in), .reveal-right:not(.in), .reveal-scale:not(.in)';
+  const els = document.querySelectorAll(sel);
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+
+// ── STAT COUNTERS ─────────────────────────────────
+function initCounters() {
+  document.querySelectorAll('.stat-n').forEach(el => {
+    const raw = el.textContent.trim();
+    const num = parseFloat(raw);
+    if (isNaN(num) || num === 0) return;
+    const suffix = raw.replace(/[\d.]+/, '');
+    el.dataset.counted = 'false';
+
+    const obs = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && el.dataset.counted === 'false') {
+        el.dataset.counted = 'true';
+        countUp(el, num, suffix, 1400);
+        obs.disconnect();
+      }
+    }, { threshold: 0.4 });
+    obs.observe(el);
+  });
+}
+
+function countUp(el, target, suffix, duration) {
+  const start = performance.now();
+  const from = 0;
+  function step(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    const val = from + (target - from) * ease;
+    el.textContent = (Number.isInteger(target) ? Math.round(val) : val.toFixed(1)) + suffix;
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// ── HERO WATERMARK PARALLAX ───────────────────────
+const wm = document.getElementById('hero-wm');
+function parallaxWm() {
+  if (!wm) return;
+  const y = window.scrollY;
+  wm.style.transform = `translate(-50%, calc(-50% + ${y * 0.12}px))`;
+}
+
+// ── CONTACT FORM ──────────────────────────────────
+function submitF() {
+  const n = document.getElementById('fn').value.trim();
+  const c = document.getElementById('fc').value.trim();
+  const w = document.getElementById('fw').value.trim();
+  const l = document.getElementById('fl').value.trim();
+  const m = document.getElementById('fm').value.trim();
+  if (!n || !c || !w || !l || !m) {
+    alert('Please fill in all fields so I can write you the best possible post.');
+    return;
+  }
+  document.getElementById('cform').style.display = 'none';
+  document.getElementById('csuccess').style.display = 'block';
+}
+
+// ── INIT ──────────────────────────────────────────
+addStagger();
+runReveals();
+initCounters();
+</script>
+</body>
+</html>
