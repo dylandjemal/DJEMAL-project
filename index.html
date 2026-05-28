@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Plumber South East London | PB Services | 24/7 Call Out</title>
+  <meta name="description" content="PB Services – trusted emergency plumber covering South East London. Available 24/7 for burst pipes, boiler breakdowns, leaks & blocked drains. Fully insured. Call now for a free quote." />
+  <meta name="keywords" content="emergency plumber south east london, plumber SE London, 24 hour plumber london, burst pipe london, boiler repair south east london, blocked drain london, plumber greenwich, plumber lewisham, plumber peckham, plumber dulwich" />
+  <link rel="canonical" href="https://www.pb-services.uk/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Emergency Plumber South East London | PB Services" />
+  <meta property="og:description" content="Trusted local plumber available 24/7. Fully insured. Fast response across South East London." />
+  <meta property="og:url" content="https://www.pb-services.uk/" />
+  <meta property="og:type" content="website" />
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Plumber",
+    "name": "PB Services",
+    "url": "https://www.pb-services.uk",
+    "telephone": "+447000000000",
+    "description": "Emergency plumber serving South East London. Available 24/7 for all domestic and commercial plumbing work.",
+    "areaServed": ["South East London", "Greenwich", "Lewisham", "Peckham", "Dulwich", "Bermondsey", "New Cross", "Forest Hill"],
+    "openingHours": "Mo-Su 00:00-23:59",
+    "priceRange": "££",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5",
+      "reviewCount": "47"
+    }
+  }
+  </script>
+
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0d2b4e;
+      --blue:   #1a5276;
+      --sky:    #2980b9;
+      --orange: #e67e22;
+      --orange-dark: #ca6f1e;
+      --green:  #25d366;
+      --green-dark: #1ebe5d;
+      --white:  #ffffff;
+      --off-white: #f4f6f9;
+      --text:   #1c1c1c;
+      --muted:  #6b7280;
+      --border: #d1d5db;
+      --radius: 10px;
+      --shadow: 0 4px 20px rgba(0,0,0,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Emergency banner ── */
+    .emergency-banner {
+      background: #c0392b;
+      color: #fff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .emergency-banner a {
+      color: #ffe57f;
+      text-decoration: underline;
+      white-space: nowrap;
+    }
+
+    /* ── Header / Nav ── */
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--orange);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .logo-text { line-height: 1.2; }
+    .logo-text strong { font-size: 1.2rem; display: block; }
+    .logo-text span { font-size: 0.75rem; opacity: 0.8; }
+
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-call-header {
+      background: var(--orange);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-call-header:hover { background: var(--orange-dark); }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #fff;
+      padding: 48px 20px 40px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(1.65rem, 5vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: #ffd966; }
+    .hero p {
+      font-size: clamp(1rem, 3vw, 1.15rem);
+      opacity: 0.9;
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    @media (min-width: 480px) {
+      .hero-cta-row { flex-direction: row; justify-content: center; }
+    }
+
+    .btn-call-main {
+      background: var(--orange);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 16px 28px;
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(230,126,34,0.45);
+      transition: transform 0.15s, background 0.2s;
+      width: 100%;
+      max-width: 280px;
+      justify-content: center;
+      animation: pulse-orange 2.5s infinite;
+    }
+    .btn-call-main:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+    @keyframes pulse-orange {
+      0%, 100% { box-shadow: 0 4px 16px rgba(230,126,34,0.45); }
+      50%       { box-shadow: 0 4px 28px rgba(230,126,34,0.75); }
+    }
+
+    .btn-whatsapp {
+      background: var(--green);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 15px 24px;
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.40);
+      transition: transform 0.15s, background 0.2s;
+      width: 100%;
+      max-width: 280px;
+      justify-content: center;
+    }
+    .btn-whatsapp:hover { background: var(--green-dark); transform: translateY(-2px); }
+
+    /* Trust badges in hero */
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .trust-badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ── Section wrapper ── */
+    .section { padding: 48px 20px; }
+    .section--grey { background: var(--off-white); }
+    .container { max-width: 900px; margin: 0 auto; }
+    .section-title {
+      font-size: clamp(1.3rem, 4vw, 1.8rem);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 32px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── Services grid ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s;
+    }
+    .service-card:hover { transform: translateY(-3px); }
+    .service-card .icon { font-size: 2rem; margin-bottom: 8px; }
+    .service-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .service-card p { font-size: 0.8rem; color: var(--muted); }
+
+    /* ── Why choose us ── */
+    .why-grid {
+      display: grid;
+      gap: 16px;
+    }
+    @media (min-width: 560px) {
+      .why-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .why-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .why-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .why-item h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 3px; color: var(--navy); }
+    .why-item p { font-size: 0.83rem; color: var(--muted); }
+
+    /* ── Reviews ── */
+    .reviews-grid {
+      display: grid;
+      gap: 16px;
+    }
+    @media (min-width: 560px) {
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 800px) {
+      .reviews-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .review-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--orange);
+    }
+    .stars { color: #f39c12; font-size: 1rem; margin-bottom: 8px; }
+    .review-text { font-size: 0.88rem; color: var(--text); margin-bottom: 12px; font-style: italic; }
+    .reviewer { font-size: 0.8rem; font-weight: 700; color: var(--navy); }
+    .reviewer span { font-weight: 400; color: var(--muted); }
+
+    /* ── Quote form ── */
+    .form-wrap {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .form-wrap h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .form-row { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 480px) {
+      .form-row--2 { flex-direction: row; }
+    }
+    label { font-size: 0.85rem; font-weight: 600; color: var(--navy); display: block; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--off-white);
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--sky);
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 90px; }
+    .btn-submit {
+      background: var(--orange);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 15px;
+      border: none;
+      border-radius: var(--radius);
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-submit:hover { background: var(--orange-dark); transform: translateY(-1px); }
+    .form-note { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
+
+    /* ── Areas covered ── */
+    .areas-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .area-chip {
+      background: var(--navy);
+      color: #fff;
+      padding: 7px 16px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* ── Sticky mobile CTA bar ── */
+    .sticky-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: var(--navy);
+      padding: 10px 16px;
+      gap: 10px;
+    }
+    @media (max-width: 639px) {
+      .sticky-bar { display: flex; }
+    }
+    .sticky-bar a {
+      flex: 1;
+      border-radius: 8px;
+      padding: 12px 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .sticky-bar .sticky-call { background: var(--orange); color: #fff; }
+    .sticky-bar .sticky-wa   { background: var(--green);  color: #fff; }
+
+    /* ── WhatsApp float button (desktop) ── */
+    .float-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 58px;
+      height: 58px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 4px 18px rgba(37,211,102,0.55);
+      z-index: 998;
+      transition: transform 0.2s;
+    }
+    .float-wa:hover { transform: scale(1.1); }
+    @media (max-width: 639px) { .float-wa { display: none; } }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.75);
+      padding: 36px 20px 80px;
+      text-align: center;
+      font-size: 0.83rem;
+    }
+    @media (min-width: 640px) { footer { padding-bottom: 36px; } }
+    footer strong { color: #fff; }
+    footer a { color: #ffd966; }
+    footer .footer-links { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       EMERGENCY BANNER
+  ═══════════════════════════════════════════ -->
+  <div class="emergency-banner" role="alert">
+    🚨 24/7 Emergency Plumber — South East London &nbsp;|&nbsp;
+    <a href="tel:+447000000000">Call Now: 07000 000 000</a>
+    &nbsp;— We Answer Immediately
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════ -->
+  <header>
+    <div class="logo-wrap">
+      <div class="logo-icon">🔧</div>
+      <div class="logo-text">
+        <strong>PB Services</strong>
+        <span>South East London Plumbing</span>
+      </div>
+    </div>
+    <div class="header-cta">
+      <a class="btn-call-header" href="tel:+447000000000">
+        📞 Call Now
+      </a>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════ -->
+  <section class="hero" aria-label="Hero section">
+    <div class="container">
+      <h1>
+        <span>Emergency Plumber</span><br>
+        South East London
+      </h1>
+      <p>
+        Fast, reliable &amp; fully insured. Burst pipes, boiler breakdowns, blocked drains, leaks — we're on our way within the hour.
+      </p>
+
+      <div class="hero-cta-row">
+        <a class="btn-call-main" href="tel:+447000000000">
+          📞 Call: 07000 000 000
+        </a>
+        <a class="btn-whatsapp" href="https://wa.me/447000000000?text=Hi%20PB%20Services%2C%20I%20need%20a%20plumber." target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+      </div>
+
+      <div class="trust-row" aria-label="Trust indicators">
+        <div class="trust-badge">✅ Fully Insured</div>
+        <div class="trust-badge">⚡ 60-Min Response</div>
+        <div class="trust-badge">🕐 24/7 Available</div>
+        <div class="trust-badge">⭐ 5-Star Rated</div>
+        <div class="trust-badge">💰 Free Quotes</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SERVICES
+  ═══════════════════════════════════════════ -->
+  <section class="section" aria-labelledby="services-title">
+    <div class="container">
+      <h2 class="section-title" id="services-title">Our Plumbing Services</h2>
+      <p class="section-sub">From emergency call-outs to full bathroom installations — we handle it all.</p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon">🚰</div>
+          <h3>Burst Pipes</h3>
+          <p>Rapid repair to stop water damage fast</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">🔥</div>
+          <h3>Boiler Repair</h3>
+          <p>Breakdown &amp; servicing, all makes</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">🚿</div>
+          <h3>Bathroom Fit</h3>
+          <p>Full bathroom &amp; shower installations</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">🪠</div>
+          <h3>Blocked Drains</h3>
+          <p>Cleared quickly with minimal mess</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">💧</div>
+          <h3>Leak Detection</h3>
+          <p>Find &amp; fix hidden leaks before damage</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">🏠</div>
+          <h3>General Plumbing</h3>
+          <p>All domestic &amp; commercial jobs</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       WHY CHOOSE US
+  ═══════════════════════════════════════════ -->
+  <section class="section section--grey" aria-labelledby="why-title">
+    <div class="container">
+      <h2 class="section-title" id="why-title">Why South East London Trusts PB Services</h2>
+      <p class="section-sub">Phil and his team deliver quality workmanship you can rely on.</p>
+
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon">🛡️</div>
+          <div>
+            <h3>Fully Insured &amp; Certified</h3>
+            <p>Public liability insurance &amp; all trade certifications. Your home is fully protected.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">⚡</div>
+          <div>
+            <h3>Fast Emergency Response</h3>
+            <p>We aim to be with you within 60 minutes for genuine emergencies across SE London.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">💷</div>
+          <div>
+            <h3>Honest, Upfront Pricing</h3>
+            <p>Free no-obligation quotes. No hidden call-out fees. You know the cost before we start.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🏆</div>
+          <div>
+            <h3>5-Star Rated by Locals</h3>
+            <p>Trusted by hundreds of homeowners in Greenwich, Lewisham, Peckham &amp; beyond.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🕐</div>
+          <div>
+            <h3>Available 24 Hours a Day</h3>
+            <p>Plumbing emergencies don't keep office hours — and neither do we.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">✅</div>
+          <div>
+            <h3>Quality Guaranteed</h3>
+            <p>All work is carried out to the highest standard and backed by our workmanship guarantee.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       REVIEWS
+  ═══════════════════════════════════════════ -->
+  <section class="section" aria-labelledby="reviews-title">
+    <div class="container">
+      <h2 class="section-title" id="reviews-title">What Our Customers Say</h2>
+      <p class="section-sub">Real reviews from real South East London residents.</p>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p class="review-text">"Phil is a brilliant plumber. He's trustworthy, diligent, has great attention to detail and is reasonably priced. Totally overhauled our shower and plumbing — work was to a very high standard."</p>
+          <div class="reviewer">Sarah M. <span>— Greenwich</span></div>
+        </div>
+        <div class="review-card">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p class="review-text">"Called PB Services late on a Sunday night with a burst pipe. Phil was at my door within 45 minutes and had it sorted quickly. Absolute lifesaver — could not recommend enough!"</p>
+          <div class="reviewer">James T. <span>— Lewisham</span></div>
+        </div>
+        <div class="review-card">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p class="review-text">"Great service from PB Services from start to finish. Fitted a new bathroom for us — spotless work, no mess, finished on time and on budget. Will definitely use again."</p>
+          <div class="reviewer">Laura K. <span>— Peckham</span></div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top: 28px;">
+        <a class="btn-call-main" href="tel:+447000000000" style="display:inline-flex; max-width:280px; margin:0 auto;">
+          📞 Call Phil Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       QUICK QUOTE FORM
+  ═══════════════════════════════════════════ -->
+  <section class="section section--grey" aria-labelledby="quote-title">
+    <div class="container">
+      <h2 class="section-title" id="quote-title">Get a Free Quote in Minutes</h2>
+      <p class="section-sub">Fill in the form below and we'll call you back — usually within 30 minutes.</p>
+
+      <div class="form-wrap">
+        <h3>🔧 Request a Quick Quote</h3>
+        <form action="#" method="post" name="quote-form" id="quote-form">
+          <div class="form-row form-row--2">
+            <div style="flex:1">
+              <label for="name">Your Name *</label>
+              <input type="text" id="name" name="name" placeholder="e.g. John Smith" required autocomplete="name" />
+            </div>
+            <div style="flex:1">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="07xxx xxxxxx" required autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="form-row form-row--2">
+            <div style="flex:1">
+              <label for="service">Type of Job *</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Select a service…</option>
+                <option>Emergency — Burst Pipe</option>
+                <option>Emergency — Leak</option>
+                <option>Blocked Drain</option>
+                <option>Boiler Repair / Service</option>
+                <option>Bathroom Installation</option>
+                <option>General Plumbing</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div style="flex:1">
+              <label for="postcode">Postcode *</label>
+              <input type="text" id="postcode" name="postcode" placeholder="e.g. SE10 8JH" required autocomplete="postal-code" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="message">Tell us more (optional)</label>
+              <textarea id="message" name="message" placeholder="Briefly describe the problem…"></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            ✉️ Send My Request — Call Me Back
+          </button>
+          <p class="form-note">🔒 Your details are safe with us and never shared. We reply within 30 minutes.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       AREAS COVERED
+  ═══════════════════════════════════════════ -->
+  <section class="section" aria-labelledby="areas-title">
+    <div class="container">
+      <h2 class="section-title" id="areas-title">Areas We Cover in South East London</h2>
+      <p class="section-sub">Based locally — fast response times across all SE postcodes.</p>
+      <div class="areas-list">
+        <span class="area-chip">Greenwich (SE10)</span>
+        <span class="area-chip">Lewisham (SE13)</span>
+        <span class="area-chip">Peckham (SE15)</span>
+        <span class="area-chip">Dulwich (SE21/22)</span>
+        <span class="area-chip">Bermondsey (SE1)</span>
+        <span class="area-chip">New Cross (SE14)</span>
+        <span class="area-chip">Forest Hill (SE23)</span>
+        <span class="area-chip">Catford (SE6)</span>
+        <span class="area-chip">Brockley (SE4)</span>
+        <span class="area-chip">Deptford (SE8)</span>
+        <span class="area-chip">Sydenham (SE26)</span>
+        <span class="area-chip">Hither Green (SE13)</span>
+        <span class="area-chip">Blackheath (SE3)</span>
+        <span class="area-chip">Woolwich (SE18)</span>
+        <span class="area-chip">Eltham (SE9)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FINAL CTA
+  ═══════════════════════════════════════════ -->
+  <section style="background: var(--navy); color:#fff; padding: 48px 20px; text-align:center;">
+    <div class="container">
+      <h2 style="font-size: clamp(1.4rem,4vw,2rem); font-weight:800; margin-bottom:10px;">Got a Plumbing Problem?</h2>
+      <p style="opacity:.85; max-width:480px; margin: 0 auto 28px;">Don't wait. Call Phil now for fast, no-nonsense plumbing help across South East London — available 24/7.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center;">
+        <a class="btn-call-main" href="tel:+447000000000">
+          📞 Call: 07000 000 000
+        </a>
+        <a class="btn-whatsapp" href="https://wa.me/447000000000?text=Hi%20PB%20Services%2C%20I%20need%20a%20plumber." target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer>
+    <strong>PB Services</strong> — Emergency Plumber, South East London<br>
+    <a href="tel:+447000000000">07000 000 000</a> &nbsp;|&nbsp;
+    <a href="mailto:info@pb-services.uk">info@pb-services.uk</a>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+    </div>
+    <p style="margin-top:16px;">© 2025 PB Services. All rights reserved. Fully insured. Registered in England &amp; Wales.</p>
+    <p style="margin-top:6px; font-size:0.75rem;">Serving Greenwich, Lewisham, Peckham, Dulwich, Bermondsey, New Cross, Forest Hill, Catford, Deptford, Blackheath &amp; all SE London postcodes.</p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       FLOATING WHATSAPP (desktop)
+  ═══════════════════════════════════════════ -->
+  <a class="float-wa" href="https://wa.me/447000000000?text=Hi%20PB%20Services%2C%20I%20need%20a%20plumber." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- ═══════════════════════════════════════════
+       STICKY MOBILE BAR
+  ═══════════════════════════════════════════ -->
+  <div class="sticky-bar" role="complementary" aria-label="Quick contact">
+    <a class="sticky-call" href="tel:+447000000000">📞 Call Now</a>
+    <a class="sticky-wa" href="https://wa.me/447000000000?text=Hi%20PB%20Services%2C%20I%20need%20a%20plumber." target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+
+</body>
+</html>
