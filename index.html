@@ -11,831 +11,600 @@
   <meta property="og:description" content="5.0★ rated local plumber. Fully insured. Bathrooms, boilers, leaks, blockages. Call 07833264949." />
   <meta property="og:url" content="https://www.pb-services.uk/" />
   <meta property="og:type" content="website" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Plumber",
-    "name": "PB Services",
-    "url": "https://www.pb-services.uk",
-    "telephone": "07833264949",
-    "email": "info@pb-services.uk",
-    "description": "Commercial and domestic plumbing and heating service based in South East London.",
-    "areaServed": ["South East London","Greenwich","Lewisham","Peckham","Dulwich","Bermondsey","New Cross","Forest Hill","Brockley","Catford","Deptford","Blackheath"],
-    "openingHours": "Mo-Su 00:00-23:59",
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "55" }
-  }
-  </script>
-
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Plumber","name":"PB Services","url":"https://www.pb-services.uk","telephone":"07833264949","email":"info@pb-services.uk","description":"Commercial and domestic plumbing and heating in South East London.","areaServed":["South East London","Greenwich","Lewisham","Peckham","Brockley","Catford","Forest Hill"],"openingHours":"Mo-Su 00:00-23:59","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"55"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
-    /* ─── Variables ─── */
-    :root {
-      --g1: #1b5e20;
-      --g2: #2e7d32;
-      --g3: #388e3c;
-      --g4: #43a047;
-      --g-pale: #e8f5e9;
-      --g-mid:  #c8e6c9;
-      --white:  #ffffff;
-      --off:    #f8faf8;
-      --text:   #1a1a1a;
-      --muted:  #5c6b5d;
-      --border: #d0ddd0;
-      --r: 10px;
-      --sh: 0 2px 20px rgba(0,0,0,0.08);
-      --sh2: 0 6px 32px rgba(0,0,0,0.14);
-      --f: 'Inter', system-ui, sans-serif;
-      --nav-h: 64px;
-    }
+  /* ════════════════════════════════════════════
+     VARIABLES & RESET
+  ════════════════════════════════════════════ */
+  :root {
+    --g1:#1b5e20; --g2:#2e7d32; --g3:#388e3c; --g4:#43a047;
+    --gp:#e8f5e9;  --gm:#c8e6c9;
+    --w:#fff;      --off:#f8faf8;
+    --tx:#1a1a1a;  --mu:#556b56;
+    --bd:#d0ddd0;
+    --r:10px;      --r2:14px;
+    --sh:0 2px 16px rgba(0,0,0,.08);
+    --sh2:0 6px 32px rgba(0,0,0,.14);
+    --f:'Inter',system-ui,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--f);color:var(--tx);background:var(--w);line-height:1.65;font-size:16px}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block;object-fit:cover}
+  ul{list-style:none}
 
-    /* ─── Reset ─── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: var(--f); color: var(--text); background: var(--white); line-height: 1.65; font-size: 16px; }
-    a { text-decoration: none; color: inherit; }
-    img { max-width: 100%; display: block; object-fit: cover; }
-    ul { list-style: none; }
+  /* scroll-margin so sticky nav doesn't cover anchors */
+  [id]{scroll-margin-top:108px}
 
-    /* ─── Scroll-reveal base ─── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .reveal-left  { opacity: 0; transform: translateX(-30px); transition: opacity 0.65s ease, transform 0.65s ease; }
-    .reveal-right { opacity: 0; transform: translateX(30px);  transition: opacity 0.65s ease, transform 0.65s ease; }
-    .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: translateX(0); }
-    .delay-1 { transition-delay: 0.1s; }
-    .delay-2 { transition-delay: 0.2s; }
-    .delay-3 { transition-delay: 0.3s; }
-    .delay-4 { transition-delay: 0.4s; }
-    .delay-5 { transition-delay: 0.5s; }
+  /* ════════════════════════════════════════════
+     ANIMATIONS
+     NOTE: opacity is NEVER set to 0 as a default.
+     Elements are always visible. Animations only
+     add a subtle movement enhancement.
+  ════════════════════════════════════════════ */
+  @keyframes heroDown  {from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes heroUp    {from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn    {from{opacity:0}to{opacity:1}}
+  @keyframes slideUp   {from{transform:translateY(22px)}to{transform:translateY(0)}}
+  @keyframes slideLeft {from{transform:translateX(-24px)}to{transform:translateX(0)}}
+  @keyframes slideRight{from{transform:translateX(24px)} to{transform:translateX(0)}}
 
-    /* ─── Emergency banner ─── */
-    .banner {
-      background: #b71c1c;
-      color: #fff;
-      text-align: center;
-      padding: 9px 16px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      position: sticky;
-      top: 0;
-      z-index: 1001;
-    }
-    .banner a { color: #ffe082; text-decoration: underline; margin-left: 4px; }
+  /* Cards/sections that animate on scroll via JS.
+     Default state is FULLY VISIBLE (no opacity:0).
+     JS adds .anim class → subtle slide-up plays once. */
+  .sa { transition: transform .65s cubic-bezier(.16,1,.3,1); }
+  .sa.anim { animation: slideUp .65s cubic-bezier(.16,1,.3,1) both; }
+  .sal.anim { animation: slideLeft .65s cubic-bezier(.16,1,.3,1) both; }
+  .sar.anim { animation: slideRight .65s cubic-bezier(.16,1,.3,1) both; }
+  .d1{animation-delay:.1s}.d2{animation-delay:.18s}.d3{animation-delay:.26s}
+  .d4{animation-delay:.34s}.d5{animation-delay:.42s}.d6{animation-delay:.5s}
 
-    /* ─── Navigation ─── */
-    nav {
-      background: var(--white);
-      border-bottom: 2px solid var(--g2);
-      position: sticky;
-      top: 38px;
-      z-index: 1000;
-      height: var(--nav-h);
-    }
-    .nav-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 20px;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
+  @media (prefers-reduced-motion:reduce) {
+    .sa,.sal,.sar,*{animation:none!important;transition:none!important}
+  }
 
-    /* Logo */
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    .logo-sq {
-      width: 46px; height: 46px;
-      background: var(--g2);
-      border-radius: 7px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      line-height: 1;
-    }
-    .logo-sq .pb  { font-size: 1.15rem; font-weight: 900; letter-spacing: -1px; }
-    .logo-sq .svc { font-size: 0.38rem; font-weight: 700; letter-spacing: 1.5px; opacity: 0.85; margin-top: 1px; }
-    .logo-name strong { display: block; font-size: 1rem; font-weight: 800; color: var(--g1); }
-    .logo-name em     { font-style: normal; font-size: 0.72rem; color: var(--muted); }
+  /* ════════════════════════════════════════════
+     EMERGENCY BANNER
+  ════════════════════════════════════════════ */
+  .banner{
+    background:#b71c1c;color:#fff;
+    text-align:center;padding:9px 16px;
+    font-size:.83rem;font-weight:600;
+    position:sticky;top:0;z-index:1001;
+  }
+  .banner a{color:#ffe082;text-decoration:underline;margin-left:4px}
 
-    /* Desktop links */
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 2px;
-    }
-    @media (min-width: 860px) { .nav-links { display: flex; } }
-    .nav-links a {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 6px;
-      transition: color 0.2s, background 0.2s;
-    }
-    .nav-links a:hover { color: var(--g2); background: var(--g-pale); }
-    .nav-links .nav-cta {
-      background: var(--g2);
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: var(--r);
-      margin-left: 6px;
-    }
-    .nav-links .nav-cta:hover { background: var(--g1); color: #fff; }
+  /* ════════════════════════════════════════════
+     NAVIGATION
+  ════════════════════════════════════════════ */
+  nav{
+    background:var(--w);
+    border-bottom:2px solid var(--g2);
+    position:sticky;top:38px;z-index:1000;
+    height:64px;
+  }
+  .nav-inner{
+    max-width:1100px;margin:0 auto;padding:0 20px;
+    height:100%;display:flex;align-items:center;
+    justify-content:space-between;gap:12px;
+  }
 
-    /* Right side: phone + hamburger */
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .nav-phone {
-      display: none;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--g1);
-    }
-    @media (min-width: 560px) { .nav-phone { display: block; } }
-    .nav-phone span { display: block; font-size: 0.68rem; font-weight: 400; color: var(--muted); }
+  /* Logo */
+  .logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .logo-sq{
+    width:46px;height:46px;background:var(--g2);border-radius:7px;
+    display:flex;flex-direction:column;align-items:center;
+    justify-content:center;color:#fff;line-height:1;
+  }
+  .logo-sq .pb {font-size:1.15rem;font-weight:900;letter-spacing:-1px}
+  .logo-sq .sv{font-size:.38rem;font-weight:700;letter-spacing:1.5px;opacity:.85;margin-top:1px}
+  .logo-name strong{display:block;font-size:1rem;font-weight:800;color:var(--g1)}
+  .logo-name em{font-style:normal;font-size:.72rem;color:var(--mu)}
 
-    /* Hamburger */
-    .hamburger {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 6px;
-      border: none;
-      background: none;
-    }
-    @media (min-width: 860px) { .hamburger { display: none; } }
-    .hamburger span {
-      display: block;
-      width: 24px; height: 2px;
-      background: var(--g1);
-      border-radius: 2px;
-      transition: all 0.3s;
-    }
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  /* Desktop links */
+  .nav-links{display:none;align-items:center;gap:2px}
+  @media(min-width:860px){.nav-links{display:flex}}
+  .nav-links a{
+    font-size:.87rem;font-weight:600;color:var(--tx);
+    padding:7px 11px;border-radius:6px;
+    transition:color .2s,background .2s;
+  }
+  .nav-links a:hover{color:var(--g2);background:var(--gp)}
+  .nav-links .ncta{
+    background:var(--g2);color:#fff!important;
+    padding:8px 16px;border-radius:var(--r);margin-left:6px;
+  }
+  .nav-links .ncta:hover{background:var(--g1)!important}
 
-    /* Mobile menu */
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: calc(38px + var(--nav-h));
-      left: 0; right: 0;
-      background: var(--white);
-      border-bottom: 2px solid var(--g2);
-      z-index: 999;
-      padding: 16px 20px 20px;
-      box-shadow: var(--sh2);
-    }
-    .mobile-menu.open { display: block; }
-    .mobile-menu a {
-      display: block;
-      padding: 12px 14px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border-radius: 8px;
-      transition: background 0.2s;
-    }
-    .mobile-menu a:hover { background: var(--g-pale); color: var(--g2); }
-    .mobile-menu .m-cta {
-      background: var(--g2);
-      color: #fff;
-      text-align: center;
-      margin-top: 10px;
-      border-radius: var(--r);
-    }
-    .mobile-menu .m-cta:hover { background: var(--g1); }
+  /* Right side */
+  .nav-right{display:flex;align-items:center;gap:10px}
+  .nav-phone{display:none;text-align:right}
+  @media(min-width:560px){.nav-phone{display:block}}
+  .nav-phone a{font-size:.92rem;font-weight:700;color:var(--g1);display:block}
+  .nav-phone span{font-size:.68rem;color:var(--mu)}
 
-    /* ─── Hero ─── */
-    .hero {
-      background: linear-gradient(150deg, var(--g1) 0%, var(--g2) 55%, var(--g4) 100%);
-      color: #fff;
-      padding: 60px 20px 52px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 15% 50%, rgba(255,255,255,0.05) 0%, transparent 50%),
-        radial-gradient(circle at 85% 20%, rgba(255,255,255,0.04) 0%, transparent 45%);
-    }
-    .hero-content { position: relative; max-width: 660px; margin: 0 auto; }
+  /* Hamburger */
+  .ham{
+    display:flex;flex-direction:column;gap:5px;
+    cursor:pointer;padding:6px;border:none;background:none;
+  }
+  @media(min-width:860px){.ham{display:none}}
+  .ham span{display:block;width:24px;height:2px;background:var(--g1);border-radius:2px;transition:all .3s}
+  .ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .ham.open span:nth-child(2){opacity:0}
+  .ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 50px;
-      padding: 6px 14px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-      animation: fadeSlideDown 0.8s ease both;
-    }
-    @keyframes fadeSlideDown {
-      from { opacity: 0; transform: translateY(-16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+  /* Mobile menu */
+  .mob-menu{
+    display:none;position:fixed;
+    top:102px;left:0;right:0;
+    background:var(--w);border-bottom:2px solid var(--g2);
+    z-index:999;padding:16px 20px 20px;
+    box-shadow:var(--sh2);
+  }
+  .mob-menu.open{display:block}
+  .mob-menu a{
+    display:block;padding:12px 14px;
+    font-weight:600;font-size:.95rem;
+    border-radius:8px;transition:background .2s;
+    color:var(--tx);
+  }
+  .mob-menu a:hover{background:var(--gp);color:var(--g2)}
+  .mob-menu .mcta{
+    background:var(--g2);color:#fff!important;
+    text-align:center;margin-top:10px;border-radius:var(--r);
+  }
+  .mob-menu .mcta:hover{background:var(--g1)!important}
 
-    .hero h1 {
-      font-size: clamp(1.9rem, 6vw, 3.1rem);
-      font-weight: 900;
-      line-height: 1.1;
-      margin-bottom: 18px;
-      animation: fadeSlideUp 0.8s 0.15s ease both;
-    }
-    .hero h1 .accent { color: #a5d6a7; }
+  /* ════════════════════════════════════════════
+     HERO
+  ════════════════════════════════════════════ */
+  .hero{
+    background:linear-gradient(150deg,var(--g1) 0%,var(--g2) 55%,var(--g4) 100%);
+    color:#fff;padding:60px 20px 52px;
+    text-align:center;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 15% 50%,rgba(255,255,255,.05) 0%,transparent 50%),
+      radial-gradient(circle at 85% 20%,rgba(255,255,255,.04) 0%,transparent 45%);
+  }
+  .hero-c{position:relative;max-width:660px;margin:0 auto}
 
-    .hero-sub {
-      font-size: clamp(1rem, 2.5vw, 1.1rem);
-      opacity: 0.88;
-      max-width: 520px;
-      margin: 0 auto 36px;
-      animation: fadeSlideUp 0.8s 0.3s ease both;
-    }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:50px;padding:6px 14px;
+    font-size:.78rem;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;
+    margin-bottom:22px;
+    animation:heroDown .8s ease both;
+  }
+  .hero h1{
+    font-size:clamp(1.9rem,6vw,3.1rem);
+    font-weight:900;line-height:1.1;margin-bottom:18px;
+    animation:heroUp .8s .15s ease both;
+  }
+  .hero h1 em{font-style:normal;color:#a5d6a7}
+  .hero-sub{
+    font-size:clamp(1rem,2.5vw,1.1rem);opacity:.88;
+    max-width:520px;margin:0 auto 36px;
+    animation:heroUp .8s .3s ease both;
+  }
+  .hero-ctas{
+    display:flex;flex-direction:column;gap:12px;
+    align-items:center;margin-bottom:36px;
+    animation:heroUp .8s .45s ease both;
+  }
+  @media(min-width:480px){.hero-ctas{flex-direction:row;justify-content:center}}
 
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+  /* ── Buttons (reusable) ── */
+  .btn-w{
+    background:#fff;color:var(--g1);
+    font-size:1.05rem;font-weight:800;
+    padding:16px 26px;border-radius:var(--r);
+    display:inline-flex;align-items:center;gap:8px;
+    box-shadow:0 4px 20px rgba(0,0,0,.18);
+    transition:transform .2s,box-shadow .2s;
+    width:100%;max-width:260px;justify-content:center;
+    font-family:var(--f);
+  }
+  .btn-w:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.22)}
 
-    .hero-ctas {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 36px;
-      animation: fadeSlideUp 0.8s 0.45s ease both;
-    }
-    @media (min-width: 480px) { .hero-ctas { flex-direction: row; justify-content: center; } }
+  .btn-g{
+    background:var(--g2);color:#fff;
+    font-size:1.05rem;font-weight:800;
+    padding:15px 26px;border-radius:var(--r);
+    display:inline-flex;align-items:center;gap:8px;
+    box-shadow:0 4px 16px rgba(46,125,50,.35);
+    transition:transform .2s,background .2s;
+    width:100%;max-width:260px;justify-content:center;
+    font-family:var(--f);
+  }
+  .btn-g:hover{background:var(--g1);transform:translateY(-2px)}
 
-    .btn-call {
-      background: #fff;
-      color: var(--g1);
-      font-size: 1.05rem;
-      font-weight: 800;
-      padding: 16px 26px;
-      border-radius: var(--r);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
-      transition: transform 0.2s, box-shadow 0.2s;
-      width: 100%; max-width: 260px;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .btn-call::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(0,0,0,0.06);
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-    .btn-call:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.22); }
-    .btn-call:hover::after { opacity: 1; }
+  .btn-wa{
+    background:#25d366;color:#fff;
+    font-size:1rem;font-weight:700;
+    padding:15px 22px;border-radius:var(--r);
+    display:inline-flex;align-items:center;gap:8px;
+    box-shadow:0 4px 16px rgba(37,211,102,.4);
+    transition:transform .2s,background .2s;
+    width:100%;max-width:260px;justify-content:center;
+    font-family:var(--f);
+  }
+  .btn-wa:hover{background:#1ebe5d;transform:translateY(-2px)}
 
-    .btn-wa {
-      background: #25d366;
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 700;
-      padding: 15px 22px;
-      border-radius: var(--r);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 4px 16px rgba(37,211,102,0.4);
-      transition: transform 0.2s, background 0.2s;
-      width: 100%; max-width: 260px;
-      justify-content: center;
-    }
-    .btn-wa:hover { background: #1ebe5d; transform: translateY(-2px); }
+  /* Trust pills */
+  .trust-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;animation:heroUp .8s .6s ease both}
+  .tpill{
+    background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.26);
+    border-radius:50px;padding:6px 13px;
+    font-size:.76rem;font-weight:600;
+  }
 
-    /* Trust pills */
-    .trust-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      animation: fadeSlideUp 0.8s 0.6s ease both;
-    }
-    .tpill {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 50px;
-      padding: 6px 13px;
-      font-size: 0.76rem;
-      font-weight: 600;
-    }
+  /* ════════════════════════════════════════════
+     GOOGLE STRIP
+  ════════════════════════════════════════════ */
+  .gstrip{
+    background:var(--off);border-bottom:1px solid var(--bd);
+    padding:13px 20px;
+    display:flex;align-items:center;justify-content:center;
+    gap:10px;flex-wrap:wrap;font-size:.86rem;
+  }
+  .glogo{display:flex;align-items:center;gap:6px;font-weight:700}
+  .stars{color:#f9a825;letter-spacing:1px}
+  .dim{color:var(--mu);font-size:.8rem}
 
-    /* ─── Google strip ─── */
-    .g-strip {
-      background: var(--off);
-      border-bottom: 1px solid var(--border);
-      padding: 13px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.86rem;
-    }
-    .g-logo { display: flex; align-items: center; gap: 6px; font-weight: 700; }
-    .stars { color: #f9a825; letter-spacing: 1px; }
-    .g-strip .dim { color: var(--muted); font-size: 0.8rem; }
+  /* ════════════════════════════════════════════
+     STATS BAR
+  ════════════════════════════════════════════ */
+  .stats{background:var(--g2);padding:28px 20px}
+  .stats-inner{
+    max-width:860px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(2,1fr);
+    gap:1px;background:rgba(255,255,255,.15);
+    border-radius:12px;overflow:hidden;
+  }
+  @media(min-width:640px){.stats-inner{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:var(--g2);padding:22px 16px;text-align:center;color:#fff}
+  .stat-n{font-size:2.2rem;font-weight:900;line-height:1;margin-bottom:4px}
+  .stat-n em{font-style:normal;color:#a5d6a7}
+  .stat-l{font-size:.78rem;opacity:.85;font-weight:500}
 
-    /* ─── Section wrapper ─── */
-    .section { padding: 64px 20px; }
-    .section--alt { background: var(--off); }
-    .container { max-width: 920px; margin: 0 auto; }
-    .container--wide { max-width: 1100px; margin: 0 auto; }
+  /* ════════════════════════════════════════════
+     SECTIONS
+  ════════════════════════════════════════════ */
+  .sec{padding:64px 20px}
+  .sec--alt{background:var(--off)}
+  .sec--green{background:var(--g2)}
+  .con{max-width:920px;margin:0 auto}
+  .con--w{max-width:1100px;margin:0 auto}
 
-    .s-title {
-      font-size: clamp(1.4rem, 4.5vw, 2rem);
-      font-weight: 800;
-      color: var(--g1);
-      text-align: center;
-      margin-bottom: 8px;
-    }
-    .s-sub {
-      text-align: center;
-      color: var(--muted);
-      max-width: 560px;
-      margin: 0 auto 40px;
-      font-size: 0.95rem;
-    }
+  .st{font-size:clamp(1.4rem,4.5vw,2rem);font-weight:800;color:var(--g1);text-align:center;margin-bottom:8px}
+  .sb{text-align:center;color:var(--mu);max-width:560px;margin:0 auto 40px;font-size:.95rem}
+  .sec--green .st{color:#fff}
+  .sec--green .sb{color:rgba(255,255,255,.8)}
 
-    /* ─── Stats bar ─── */
-    .stats {
-      background: var(--g2);
-      padding: 28px 20px;
-    }
-    .stats-inner {
-      max-width: 860px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1px;
-      background: rgba(255,255,255,0.15);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    @media (min-width: 640px) { .stats-inner { grid-template-columns: repeat(4, 1fr); } }
-    .stat {
-      background: var(--g2);
-      padding: 22px 16px;
-      text-align: center;
-      color: #fff;
-    }
-    .stat-num {
-      font-size: 2.2rem;
-      font-weight: 900;
-      color: #fff;
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-    .stat-num .accent { color: #a5d6a7; }
-    .stat-label { font-size: 0.78rem; opacity: 0.85; font-weight: 500; }
+  /* ════════════════════════════════════════════
+     ABOUT SECTION
+  ════════════════════════════════════════════ */
+  .about-grid{display:grid;gap:40px;align-items:center}
+  @media(min-width:700px){.about-grid{grid-template-columns:1fr 1fr}}
 
-    /* ─── About section ─── */
-    .about-grid {
-      display: grid;
-      gap: 40px;
-      align-items: center;
-    }
-    @media (min-width: 700px) {
-      .about-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .about-img-wrap {
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: var(--sh2);
-      position: relative;
-    }
-    .about-img-wrap img { width: 100%; height: 320px; }
-    .about-img-badge {
-      position: absolute;
-      bottom: 16px; left: 16px;
-      background: var(--g2);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .about-text h2 { font-size: clamp(1.4rem, 3.5vw, 1.9rem); font-weight: 800; color: var(--g1); margin-bottom: 16px; }
-    .about-text p  { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
-    .about-pills   { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-    .about-pill    { background: var(--g-pale); color: var(--g1); border: 1px solid var(--g-mid); padding: 6px 14px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; }
+  /* CSS-only "image card" — no external image needed */
+  .about-visual{
+    background:linear-gradient(145deg,var(--g1) 0%,var(--g2) 100%);
+    border-radius:var(--r2);
+    padding:36px 28px;
+    color:#fff;
+    box-shadow:var(--sh2);
+    display:flex;flex-direction:column;gap:20px;
+    min-height:280px;justify-content:center;
+  }
+  .about-visual h3{font-size:1.3rem;font-weight:800;margin-bottom:6px}
+  .about-visual p{font-size:.88rem;opacity:.88;line-height:1.65}
+  .av-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  .avs{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+    border-radius:9px;padding:14px 12px;text-align:center;
+  }
+  .avs-n{font-size:1.6rem;font-weight:900;color:#a5d6a7;line-height:1}
+  .avs-l{font-size:.72rem;opacity:.85;margin-top:3px}
 
-    /* ─── Services section ─── */
-    .services-block {
-      background: var(--g2);
-      padding: 64px 20px;
-    }
-    .services-block .s-title { color: #fff; }
-    .services-block .s-sub   { color: rgba(255,255,255,0.8); }
+  .about-text h2{font-size:clamp(1.4rem,3.5vw,1.9rem);font-weight:800;color:var(--g1);margin-bottom:16px}
+  .about-text p{color:var(--mu);font-size:.95rem;margin-bottom:14px}
+  .apills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .apill{
+    background:var(--gp);color:var(--g1);
+    border:1px solid var(--gm);
+    padding:6px 14px;border-radius:50px;
+    font-size:.8rem;font-weight:600;
+  }
 
-    .services-list-grid {
-      display: grid;
-      gap: 10px;
-      max-width: 760px;
-      margin: 0 auto 36px;
-    }
-    @media (min-width: 560px) { .services-list-grid { grid-template-columns: 1fr 1fr; } }
+  /* ════════════════════════════════════════════
+     SERVICES (green bg, white text)
+  ════════════════════════════════════════════ */
+  .srv-grid{
+    display:grid;gap:10px;max-width:760px;margin:0 auto 36px;
+  }
+  @media(min-width:560px){.srv-grid{grid-template-columns:1fr 1fr}}
 
-    .srv-item {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 9px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #fff;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: background 0.2s, transform 0.2s;
-      cursor: default;
-    }
-    .srv-item:hover {
-      background: rgba(255,255,255,0.2);
-      transform: translateX(4px);
-    }
-    .srv-item::before {
-      content: '✓';
-      background: rgba(255,255,255,0.25);
-      width: 24px; height: 24px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
+  .srv{
+    /* Solid white border, fully visible white text */
+    background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:9px;padding:14px 16px;
+    display:flex;align-items:flex-start;gap:10px;
+    color:#fff !important;      /* override anything */
+    font-size:.9rem;font-weight:500;
+    transition:background .2s,transform .2s;
+  }
+  .srv:hover{background:rgba(255,255,255,.22);transform:translateX(4px)}
+  .srv::before{
+    content:'✓';
+    background:rgba(255,255,255,.25);
+    width:22px;height:22px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.72rem;font-weight:800;flex-shrink:0;
+    margin-top:2px;
+  }
 
-    /* Service cards row */
-    .service-cards {
-      display: grid;
-      gap: 16px;
-      grid-template-columns: 1fr 1fr;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    @media (min-width: 560px) { .service-cards { grid-template-columns: repeat(3, 1fr); } }
+  .sc-grid{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);max-width:760px;margin:0 auto}
+  @media(min-width:560px){.sc-grid{grid-template-columns:repeat(3,1fr)}}
+  .sc{
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.22);
+    border-radius:var(--r);padding:20px 14px;
+    text-align:center;color:#fff !important;
+    transition:background .2s,transform .2s;
+  }
+  .sc:hover{background:rgba(255,255,255,.2);transform:translateY(-4px)}
+  .sc .ic{font-size:2rem;margin-bottom:8px}
+  .sc h3{font-size:.88rem;font-weight:700;margin-bottom:4px;color:#fff}
+  .sc p{font-size:.75rem;opacity:.82;color:rgba(255,255,255,.85)}
 
-    .sc {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: var(--r);
-      padding: 20px 14px;
-      text-align: center;
-      color: #fff;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .sc:hover { background: rgba(255,255,255,0.18); transform: translateY(-4px); }
-    .sc .ic { font-size: 2rem; margin-bottom: 8px; }
-    .sc h3  { font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
-    .sc p   { font-size: 0.76rem; opacity: 0.8; }
+  /* ════════════════════════════════════════════
+     SPLIT SECTIONS (CSS backgrounds, no images)
+  ════════════════════════════════════════════ */
+  .split{display:grid;align-items:stretch}
+  @media(min-width:700px){.split{grid-template-columns:1fr 1fr}}
 
-    /* ─── Feature split (plumbing) ─── */
-    .split {
-      display: grid;
-      align-items: stretch;
-      min-height: 400px;
-    }
-    @media (min-width: 700px) { .split { grid-template-columns: 1fr 1fr; } }
-    .split-img { position: relative; overflow: hidden; min-height: 280px; }
-    .split-img img { width: 100%; height: 100%; }
-    .split-text {
-      padding: 48px 36px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .split--green .split-text { background: var(--g2); color: #fff; }
-    .split--pale  .split-text { background: var(--g-pale); }
-    .split-eyebrow {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      opacity: 0.7;
-      margin-bottom: 10px;
-    }
-    .split-text h2 {
-      font-size: clamp(1.5rem, 3.5vw, 2rem);
-      font-weight: 800;
-      margin-bottom: 10px;
-      line-height: 1.2;
-    }
-    .split--green .split-text h2 { color: #fff; }
-    .split--pale  .split-text h2 { color: var(--g1); }
-    .split-text .sub-h {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-      opacity: 0.85;
-    }
-    .split-text p { font-size: 0.9rem; opacity: 0.88; margin-bottom: 12px; line-height: 1.7; }
-    .split-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 8px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 10px 18px;
-      border-radius: 8px;
-      width: fit-content;
-      transition: transform 0.2s, background 0.2s;
-    }
-    .split--green .split-btn { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.35); color: #fff; }
-    .split--green .split-btn:hover { background: rgba(255,255,255,0.25); transform: translateX(3px); }
-    .split--pale  .split-btn { background: var(--g2); color: #fff; }
-    .split--pale  .split-btn:hover { background: var(--g1); transform: translateX(3px); }
+  /* Visual panel — CSS only, no <img> needed */
+  .split-vis{
+    min-height:300px;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    padding:40px 32px;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .split-vis::after{
+    content:'';position:absolute;
+    inset:0;opacity:.08;
+    background-image:
+      repeating-linear-gradient(45deg,#fff 0px,#fff 1px,transparent 0px,transparent 50%);
+    background-size:20px 20px;
+  }
+  .vis-plumbing{background:linear-gradient(145deg,#1a2e1b 0%,#2d4a2e 100%)}
+  .vis-bathroom{background:linear-gradient(145deg,#1a1a2e 0%,#2d2d4a 100%)}
+  .vis-heating{ background:linear-gradient(145deg,#bf360c 0%,#e64a19 100%)}
+  .vis-icon{font-size:5rem;margin-bottom:16px;position:relative;z-index:1;line-height:1}
+  .vis-label{
+    position:relative;z-index:1;
+    color:rgba(255,255,255,.7);font-size:.8rem;
+    font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .vis-title{
+    position:relative;z-index:1;
+    color:#fff;font-size:1.4rem;font-weight:800;
+    margin-top:6px;line-height:1.2;
+  }
 
-    /* ─── Why us ─── */
-    .why-grid {
-      display: grid;
-      gap: 14px;
-    }
-    @media (min-width: 560px) { .why-grid { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 860px) { .why-grid { grid-template-columns: repeat(3, 1fr); } }
+  /* Text panel */
+  .split-txt{padding:48px 36px;display:flex;flex-direction:column;justify-content:center}
+  .split--pale .split-txt{background:var(--gp)}
+  .split--green .split-txt{background:var(--g2);color:#fff}
+  .split--dark  .split-txt{background:var(--g1);color:#fff}
+  .spey{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:10px}
+  .split-txt h2{font-size:clamp(1.4rem,3vw,1.85rem);font-weight:800;margin-bottom:10px;line-height:1.2}
+  .split--pale .split-txt h2{color:var(--g1)}
+  .split--green .split-txt h2,.split--dark .split-txt h2{color:#fff}
+  .split-txt .sh{font-size:.95rem;font-weight:600;opacity:.8;margin-bottom:12px}
+  .split-txt p{font-size:.9rem;margin-bottom:12px;line-height:1.7;opacity:.88}
+  .split-btn{
+    display:inline-flex;align-items:center;gap:7px;
+    margin-top:8px;font-weight:700;font-size:.88rem;
+    padding:11px 18px;border-radius:8px;width:fit-content;
+    transition:transform .2s,background .2s;
+    font-family:var(--f);
+  }
+  .split--pale  .split-btn{background:var(--g2);color:#fff}
+  .split--pale  .split-btn:hover{background:var(--g1);transform:translateX(3px)}
+  .split--green .split-btn,.split--dark .split-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff}
+  .split--green .split-btn:hover,.split--dark .split-btn:hover{background:rgba(255,255,255,.25);transform:translateX(3px)}
 
-    .why-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 22px;
-      box-shadow: var(--sh);
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    }
-    .why-card:hover { transform: translateY(-4px); border-color: var(--g3); box-shadow: var(--sh2); }
-    .why-card .wic {
-      width: 48px; height: 48px;
-      background: var(--g-pale);
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.3rem;
-      margin-bottom: 14px;
-      transition: background 0.2s;
-    }
-    .why-card:hover .wic { background: var(--g-mid); }
-    .why-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--g1); margin-bottom: 5px; }
-    .why-card p  { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+  /* ════════════════════════════════════════════
+     WHY US
+  ════════════════════════════════════════════ */
+  .why-grid{display:grid;gap:14px}
+  @media(min-width:560px){.why-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:860px){.why-grid{grid-template-columns:repeat(3,1fr)}}
+  .wc{
+    background:var(--w);border:1px solid var(--bd);
+    border-radius:var(--r);padding:22px;
+    box-shadow:var(--sh);
+    transition:transform .2s,border-color .2s,box-shadow .2s;
+  }
+  .wc:hover{transform:translateY(-4px);border-color:var(--g3);box-shadow:var(--sh2)}
+  .wc .wi{
+    width:48px;height:48px;background:var(--gp);
+    border-radius:10px;display:flex;align-items:center;
+    justify-content:center;font-size:1.3rem;
+    margin-bottom:14px;transition:background .2s;
+  }
+  .wc:hover .wi{background:var(--gm)}
+  .wc h3{font-size:.95rem;font-weight:700;color:var(--g1);margin-bottom:5px}
+  .wc p{font-size:.83rem;color:var(--mu);line-height:1.6}
 
-    /* ─── Reviews ─── */
-    .reviews-grid {
-      display: grid;
-      gap: 16px;
-    }
-    @media (min-width: 560px) { .reviews-grid { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 860px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+  /* ════════════════════════════════════════════
+     REVIEWS
+  ════════════════════════════════════════════ */
+  .rev-grid{display:grid;gap:16px}
+  @media(min-width:560px){.rev-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:860px){.rev-grid{grid-template-columns:repeat(3,1fr)}}
+  .rc{
+    background:var(--w);border-radius:var(--r);padding:24px;
+    box-shadow:var(--sh);border-top:4px solid var(--g2);
+    display:flex;flex-direction:column;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .rc:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+  .rc-s{color:#f9a825;font-size:.95rem;letter-spacing:1px;margin-bottom:10px}
+  .rc-t{font-size:.88rem;font-style:italic;color:var(--tx);flex:1;margin-bottom:16px;line-height:1.65}
+  .rc-n{font-size:.82rem;font-weight:700;color:var(--g1)}
+  .rc-n span{font-weight:400;color:var(--mu)}
 
-    .rev-card {
-      background: var(--white);
-      border-radius: var(--r);
-      padding: 24px;
-      box-shadow: var(--sh);
-      border-top: 4px solid var(--g2);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .rev-card:hover { transform: translateY(-4px); box-shadow: var(--sh2); }
-    .rev-stars { color: #f9a825; font-size: 0.95rem; letter-spacing: 1px; margin-bottom: 10px; }
-    .rev-text  { font-size: 0.88rem; font-style: italic; color: var(--text); flex: 1; margin-bottom: 16px; line-height: 1.65; }
-    .rev-name  { font-size: 0.82rem; font-weight: 700; color: var(--g1); }
-    .rev-name span { font-weight: 400; color: var(--muted); }
+  /* ════════════════════════════════════════════
+     QUOTE FORM
+  ════════════════════════════════════════════ */
+  .fcard{
+    background:var(--w);border-radius:var(--r2);
+    padding:32px 28px;box-shadow:var(--sh2);
+    max-width:620px;margin:0 auto;
+  }
+  .fcard h3{font-size:1.2rem;font-weight:800;color:var(--g1);margin-bottom:22px;text-align:center}
+  .fg{margin-bottom:14px}
+  .fg2{display:grid;gap:14px}
+  @media(min-width:480px){.fg2{grid-template-columns:1fr 1fr}}
+  label{font-size:.82rem;font-weight:600;color:var(--g1);display:block;margin-bottom:5px}
+  input,select,textarea{
+    width:100%;padding:11px 14px;
+    border:1.5px solid var(--bd);border-radius:8px;
+    font-size:.92rem;font-family:var(--f);
+    color:var(--tx);background:var(--off);
+    transition:border-color .2s,background .2s;
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g3);background:#fff}
+  textarea{resize:vertical;min-height:86px}
+  .bsub{
+    background:var(--g2);color:#fff;font-size:1rem;font-weight:800;
+    padding:15px;border:none;border-radius:var(--r);width:100%;
+    cursor:pointer;font-family:var(--f);margin-top:6px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:background .2s,transform .15s;
+  }
+  .bsub:hover{background:var(--g1);transform:translateY(-1px)}
+  .fnote{text-align:center;font-size:.75rem;color:var(--mu);margin-top:10px}
 
-    /* ─── Quote form ─── */
-    .form-card {
-      background: var(--white);
-      border-radius: 14px;
-      padding: 32px 28px;
-      box-shadow: var(--sh2);
-      max-width: 620px;
-      margin: 0 auto;
-    }
-    .form-card h3 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--g1);
-      margin-bottom: 22px;
-      text-align: center;
-    }
-    .fg { margin-bottom: 14px; }
-    .fg2 { display: grid; gap: 14px; }
-    @media (min-width: 480px) { .fg2 { grid-template-columns: 1fr 1fr; } }
-    label { font-size: 0.82rem; font-weight: 600; color: var(--g1); display: block; margin-bottom: 5px; }
-    input, select, textarea {
-      width: 100%; padding: 11px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.92rem;
-      font-family: var(--f);
-      color: var(--text);
-      background: var(--off);
-      transition: border-color 0.2s, background 0.2s;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none; border-color: var(--g3); background: #fff;
-    }
-    textarea { resize: vertical; min-height: 86px; }
-    .btn-sub {
-      background: var(--g2);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 800;
-      padding: 15px;
-      border: none;
-      border-radius: var(--r);
-      width: 100%;
-      cursor: pointer;
-      font-family: var(--f);
-      margin-top: 6px;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .btn-sub:hover { background: var(--g1); transform: translateY(-1px); }
-    .form-note { text-align: center; font-size: 0.75rem; color: var(--muted); margin-top: 10px; }
+  /* ════════════════════════════════════════════
+     AREAS
+  ════════════════════════════════════════════ */
+  .areas{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+  .ac{
+    background:var(--g2);color:#fff;
+    padding:7px 16px;border-radius:50px;
+    font-size:.8rem;font-weight:600;
+    transition:background .2s,transform .2s;
+  }
+  .ac:hover{background:var(--g1);transform:translateY(-2px)}
 
-    /* ─── Areas ─── */
-    .areas-wrap { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
-    .achip {
-      background: var(--g2);
-      color: #fff;
-      padding: 7px 16px;
-      border-radius: 50px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .achip:hover { background: var(--g1); transform: translateY(-2px); }
+  /* ════════════════════════════════════════════
+     FINAL CTA
+  ════════════════════════════════════════════ */
+  .fcta{
+    background:var(--g1);color:#fff;
+    padding:60px 20px;text-align:center;position:relative;overflow:hidden;
+  }
+  .fcta::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.04)}
+  .fcta::after{content:'';position:absolute;bottom:-80px;left:-40px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.03)}
+  .fcta h2{font-size:clamp(1.5rem,4.5vw,2.2rem);font-weight:800;margin-bottom:10px;position:relative}
+  .fcta p{opacity:.85;max-width:440px;margin:0 auto 30px;position:relative}
+  .fcta-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:relative}
 
-    /* ─── Final CTA banner ─── */
-    .cta-banner {
-      background: var(--g1);
-      color: #fff;
-      padding: 60px 20px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .cta-banner::before {
-      content: '';
-      position: absolute;
-      top: -60px; right: -60px;
-      width: 240px; height: 240px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.04);
-    }
-    .cta-banner::after {
-      content: '';
-      position: absolute;
-      bottom: -80px; left: -40px;
-      width: 300px; height: 300px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.03);
-    }
-    .cta-banner h2 { font-size: clamp(1.5rem,4.5vw,2.2rem); font-weight: 800; margin-bottom: 10px; position: relative; }
-    .cta-banner p  { opacity: 0.85; max-width: 440px; margin: 0 auto 30px; position: relative; }
-    .cta-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; position: relative; }
+  /* ════════════════════════════════════════════
+     FOOTER
+  ════════════════════════════════════════════ */
+  footer{
+    background:#1a2e1b;color:rgba(255,255,255,.7);
+    padding:44px 20px 100px;font-size:.84rem;
+  }
+  @media(min-width:640px){footer{padding-bottom:44px}}
+  .fi{
+    max-width:860px;margin:0 auto;
+    display:grid;gap:32px;
+  }
+  @media(min-width:600px){.fi{grid-template-columns:1fr 1fr}}
+  @media(min-width:860px){.fi{grid-template-columns:1fr 1fr 1fr}}
+  footer h4{color:#fff;font-size:.88rem;font-weight:700;margin-bottom:12px}
+  footer a{color:#a5d6a7;transition:color .2s}
+  footer a:hover{color:#fff}
+  footer ul li{margin-bottom:8px}
+  .fb{
+    max-width:860px;margin:28px auto 0;
+    padding-top:20px;border-top:1px solid rgba(255,255,255,.1);
+    text-align:center;font-size:.78rem;opacity:.6;
+  }
 
-    /* ─── Footer ─── */
-    footer {
-      background: #1a2e1b;
-      color: rgba(255,255,255,0.7);
-      padding: 40px 20px 100px;
-      font-size: 0.84rem;
-    }
-    @media (min-width: 640px) { footer { padding-bottom: 40px; } }
-    .footer-inner {
-      max-width: 860px;
-      margin: 0 auto;
-      display: grid;
-      gap: 32px;
-    }
-    @media (min-width: 600px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 860px) { .footer-inner { grid-template-columns: 1fr 1fr 1fr; } }
-    footer h4 { color: #fff; font-size: 0.88rem; font-weight: 700; margin-bottom: 12px; }
-    footer a  { color: #a5d6a7; transition: color 0.2s; }
-    footer a:hover { color: #fff; }
-    footer ul li { margin-bottom: 8px; }
-    .footer-bottom {
-      max-width: 860px;
-      margin: 28px auto 0;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      text-align: center;
-      font-size: 0.78rem;
-      opacity: 0.6;
-    }
+  /* ════════════════════════════════════════════
+     FLOATING WA + STICKY MOBILE BAR
+  ════════════════════════════════════════════ */
+  .fwa{
+    position:fixed;bottom:24px;right:24px;
+    width:58px;height:58px;background:#25d366;
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 20px rgba(37,211,102,.5);
+    z-index:998;transition:transform .2s;
+  }
+  .fwa:hover{transform:scale(1.1)}
+  @media(max-width:639px){.fwa{display:none}}
 
-    /* ─── Floating WA (desktop) ─── */
-    .float-wa {
-      position: fixed;
-      bottom: 24px; right: 24px;
-      width: 58px; height: 58px;
-      background: #25d366;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
-      z-index: 998;
-      transition: transform 0.2s;
-    }
-    .float-wa:hover { transform: scale(1.1); }
-    @media (max-width: 639px) { .float-wa { display: none; } }
-
-    /* ─── Sticky mobile bar ─── */
-    .sticky-bar {
-      display: none;
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      z-index: 999;
-      background: var(--g1);
-      padding: 10px 14px;
-      gap: 10px;
-    }
-    @media (max-width: 639px) { .sticky-bar { display: flex; } }
-    .sticky-bar a {
-      flex: 1; border-radius: 8px; padding: 12px 8px;
-      font-size: 0.88rem; font-weight: 700;
-      text-align: center;
-      display: flex; align-items: center; justify-content: center; gap: 5px;
-      font-family: var(--f);
-    }
-    .s-call { background: #fff; color: var(--g1) !important; }
-    .s-wa   { background: #25d366; color: #fff !important; }
-
-    /* ─── WhatsApp SVG inline ─── */
-    .wa-icon { flex-shrink: 0; }
+  .sbar{
+    display:none;
+    position:fixed;bottom:0;left:0;right:0;z-index:999;
+    background:var(--g1);padding:10px 14px;gap:10px;
+  }
+  @media(max-width:639px){.sbar{display:flex}}
+  .sbar a{
+    flex:1;border-radius:8px;padding:13px 8px;
+    font-size:.9rem;font-weight:700;text-align:center;
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    font-family:var(--f);
+  }
+  .scall{background:#fff;color:var(--g1)!important}
+  .swa{background:#25d366;color:#fff!important}
   </style>
 </head>
 <body>
 
-<!-- ══════════ EMERGENCY BANNER ══════════ -->
+<!-- ══════ BANNER ══════ -->
 <div class="banner" role="alert">
   🚨 24/7 Emergency Plumber — South East London &nbsp;·&nbsp;
   <a href="tel:07833264949">Call Now: 07833 264949</a>
 </div>
 
-<!-- ══════════ NAVIGATION ══════════ -->
-<nav id="main-nav" aria-label="Main navigation">
+<!-- ══════ NAV ══════ -->
+<nav id="top" aria-label="Main navigation">
   <div class="nav-inner">
-    <a href="/" class="logo">
-      <div class="logo-sq">
-        <span class="pb">Pb</span>
-        <span class="svc">SERVICES</span>
-      </div>
-      <div class="logo-name">
-        <strong>Pb Services</strong>
-        <em>Plumbing and Heating</em>
-      </div>
+    <a href="#home" class="logo">
+      <div class="logo-sq"><span class="pb">Pb</span><span class="sv">SERVICES</span></div>
+      <div class="logo-name"><strong>Pb Services</strong><em>Plumbing and Heating</em></div>
     </a>
 
     <div class="nav-links">
-      <a href="/">Home</a>
-      <a href="/about">About</a>
-      <a href="/services">Services</a>
-      <a href="/projects">Projects</a>
-      <a href="/contact">Contact</a>
-      <a href="/contact" class="nav-cta">Get a Quote</a>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="#quote" class="ncta">Get a Quote</a>
     </div>
 
     <div class="nav-right">
@@ -843,7 +612,7 @@
         <a href="tel:07833264949">07833 264949</a>
         <span>info@pb-services.uk</span>
       </div>
-      <button class="hamburger" id="ham" aria-label="Toggle menu" aria-expanded="false">
+      <button class="ham" id="ham" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -851,31 +620,30 @@
 </nav>
 
 <!-- Mobile menu -->
-<div class="mobile-menu" id="mob-menu" aria-hidden="true">
-  <a href="/">Home</a>
-  <a href="/about">About</a>
-  <a href="/services">Services</a>
-  <a href="/projects">Projects</a>
-  <a href="/contact">Contact</a>
-  <a href="/contact" class="m-cta">Get a Quote</a>
+<div class="mob-menu" id="mmenu" aria-hidden="true">
+  <a href="#home"     onclick="closeMob()">Home</a>
+  <a href="#about"    onclick="closeMob()">About</a>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#reviews"  onclick="closeMob()">Reviews</a>
+  <a href="#contact"  onclick="closeMob()">Contact</a>
+  <a href="#quote"    onclick="closeMob()" class="mcta">Get a Quote</a>
 </div>
 
-<!-- ══════════ HERO ══════════ -->
-<section class="hero" id="home" aria-label="Hero">
-  <div class="hero-bg"></div>
-  <div class="hero-content">
+<!-- ══════ HERO ══════ -->
+<section id="home" class="hero" aria-label="Hero">
+  <div class="hero-c">
     <div class="hero-badge">⚡ South East London · Fully Insured · 5★ Google Rating</div>
-    <h1>
-      Your Satisfaction<br>
-      <span class="accent">Is Our Priority</span>
-    </h1>
+    <h1>Your Satisfaction<br><em>Is Our Priority</em></h1>
     <p class="hero-sub">
       Commercial &amp; domestic plumbing and heating — bathroom installations, emergency repairs, boilers &amp; central heating. Friendly, polite, and always on time.
     </p>
     <div class="hero-ctas">
-      <a class="btn-call" href="tel:07833264949">📞 Call: 07833 264949</a>
+      <a class="btn-w" href="tel:07833264949">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        Call: 07833 264949
+      </a>
       <a class="btn-wa" href="https://wa.me/447833264949?text=Hi%20PB%20Services%2C%20I%20need%20a%20plumber." target="_blank" rel="noopener">
-        <svg class="wa-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Phone or WhatsApp
       </a>
     </div>
@@ -888,9 +656,9 @@
   </div>
 </section>
 
-<!-- Google rating strip -->
-<div class="g-strip">
-  <div class="g-logo">
+<!-- ══════ GOOGLE STRIP ══════ -->
+<div class="gstrip">
+  <div class="glogo">
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
     Google Reviews
   </div>
@@ -901,243 +669,209 @@
   <span class="dim">"Phil is a brilliant plumber — trustworthy, diligent, reasonably priced"</span>
 </div>
 
-<!-- ══════════ STATS ══════════ -->
-<div class="stats">
+<!-- ══════ STATS ══════ -->
+<div class="stats" aria-label="Key statistics">
   <div class="stats-inner">
-    <div class="stat reveal delay-1">
-      <div class="stat-num">5.0<span class="accent">★</span></div>
-      <div class="stat-label">Google Rating</div>
-    </div>
-    <div class="stat reveal delay-2">
-      <div class="stat-num">55<span class="accent">+</span></div>
-      <div class="stat-label">Verified Reviews</div>
-    </div>
-    <div class="stat reveal delay-3">
-      <div class="stat-num">24<span class="accent">/7</span></div>
-      <div class="stat-label">Emergency Cover</div>
-    </div>
-    <div class="stat reveal delay-4">
-      <div class="stat-num">100<span class="accent">%</span></div>
-      <div class="stat-label">Fully Insured</div>
-    </div>
+    <div class="stat sa d1"><div class="stat-n">5.0<em>★</em></div><div class="stat-l">Google Rating</div></div>
+    <div class="stat sa d2"><div class="stat-n">55<em>+</em></div><div class="stat-l">Verified Reviews</div></div>
+    <div class="stat sa d3"><div class="stat-n">24<em>/7</em></div><div class="stat-l">Emergency Cover</div></div>
+    <div class="stat sa d4"><div class="stat-n">100<em>%</em></div><div class="stat-l">Fully Insured</div></div>
   </div>
 </div>
 
-<!-- ══════════ ABOUT ══════════ -->
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="container">
+<!-- ══════ ABOUT ══════ -->
+<section class="sec" id="about" aria-labelledby="about-h">
+  <div class="con">
     <div class="about-grid">
-      <div class="about-img-wrap reveal-left">
-        <!-- Plumbing pipes image placeholder — swap src for real photo -->
-        <img
-          src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"
-          alt="Plumber working on copper pipes"
-          width="600" height="320"
-          loading="lazy"
-        />
-        <div class="about-img-badge">⭐ 5.0 · 55 Google Reviews</div>
+
+      <div class="about-visual sal">
+        <div>
+          <h3>🏆 About Pb Services</h3>
+          <p>Since we began, we've been committed to providing plumbing of the highest quality — efficient, cost-effective, and always with clear communication.</p>
+        </div>
+        <div class="av-stats">
+          <div class="avs"><div class="avs-n">5.0★</div><div class="avs-l">Google Rating</div></div>
+          <div class="avs"><div class="avs-n">55+</div><div class="avs-l">Reviews</div></div>
+          <div class="avs"><div class="avs-n">SE</div><div class="avs-l">London Based</div></div>
+          <div class="avs"><div class="avs-n">100%</div><div class="avs-l">Insured</div></div>
+        </div>
       </div>
-      <div class="about-text reveal-right">
-        <h2 id="about-title">About Pb Services</h2>
-        <p>Since we began, we've been committed to providing plumbing of the highest quality, and working efficiently while keeping the lines of communication with our clients clear and concise.</p>
-        <p>We are friendly, polite, and always on time. Our mission is simple: to provide high-quality plumbing and heating services — as cost-effective as possible without compromise to quality or integrity.</p>
-        <p>We pride ourselves on making our work affordable for every home. Whether it's a small repair or a full bathroom installation, you get the same high-standard service every time.</p>
-        <div class="about-pills">
-          <span class="about-pill">✓ Fully Insured</span>
-          <span class="about-pill">✓ Always On Time</span>
-          <span class="about-pill">✓ Transparent Pricing</span>
-          <span class="about-pill">✓ Quality Guaranteed</span>
+
+      <div class="about-text sar">
+        <h2 id="about-h">Meeting Your Needs</h2>
+        <p>Welcome to Pb Services. We are a commercial and domestic plumbing service based in South East London. Bathroom and kitchen installs, repairs and refurbs. Any domestic emergency work undertaken.</p>
+        <p>We pride ourselves on making our work as cost-effective as possible without compromise to the quality and integrity. We strive for customer satisfaction.</p>
+        <p>We are friendly, polite, and always on time. Our mission is simple: to provide high-quality plumbing and heating services.</p>
+        <div class="apills">
+          <span class="apill">✓ Fully Insured</span>
+          <span class="apill">✓ Always On Time</span>
+          <span class="apill">✓ Transparent Pricing</span>
+          <span class="apill">✓ Quality Guaranteed</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════ SERVICES ══════════ -->
-<div class="services-block" id="services" aria-labelledby="services-title">
-  <div class="container">
-    <h2 class="s-title reveal" id="services-title">Our Plumbing &amp; Heating Services</h2>
-    <p class="s-sub reveal delay-1">From emergency call-outs to full installations — every job completed to building regulations standard.</p>
+<!-- ══════ SERVICES ══════ -->
+<section class="sec sec--green" id="services" aria-labelledby="services-h">
+  <div class="con">
+    <h2 class="st sa" id="services-h">Our Plumbing &amp; Heating Services</h2>
+    <p class="sb sa d1">Every job completed to building regulations standard — cost-effective without compromising quality.</p>
 
-    <div class="services-list-grid">
-      <div class="srv-item reveal delay-1">Full installation &amp; renovation of kitchens, bathrooms &amp; showers</div>
-      <div class="srv-item reveal delay-2">Fixing overflows, leaks, and water tanks</div>
-      <div class="srv-item reveal delay-1">Unblocking of waste pipes and sewer systems</div>
-      <div class="srv-item reveal delay-2">Unvented cylinder systems</div>
-      <div class="srv-item reveal delay-1">Hot water and heating cylinders</div>
-      <div class="srv-item reveal delay-2">Pipes and radiator repairs</div>
-      <div class="srv-item reveal delay-1">New plumbing &amp; heating to building regulations</div>
-      <div class="srv-item reveal delay-2">Showers, toilets, sinks, taps, basins, and baths</div>
-      <div class="srv-item reveal delay-1">Fitting washing machines and dishwashers</div>
-      <div class="srv-item reveal delay-2">Water softeners</div>
-      <div class="srv-item reveal delay-1">Central heating services, upgrades &amp; repairs</div>
+    <div class="srv-grid">
+      <div class="srv sa d1">Full installation &amp; renovation of kitchens, bathrooms &amp; showers</div>
+      <div class="srv sa d2">Fixing overflows, leaks, and water tanks</div>
+      <div class="srv sa d1">Unblocking of waste pipes and sewer systems</div>
+      <div class="srv sa d2">Unvented cylinder systems</div>
+      <div class="srv sa d1">Hot water and heating cylinders</div>
+      <div class="srv sa d2">Pipes and radiator repairs</div>
+      <div class="srv sa d1">New plumbing &amp; heating to building regulations</div>
+      <div class="srv sa d2">Showers, toilets, sinks, taps, basins, and baths</div>
+      <div class="srv sa d1">Fitting washing machines and dishwashers</div>
+      <div class="srv sa d2">Water softeners</div>
+      <div class="srv sa d1">Central heating services, upgrades &amp; repairs</div>
     </div>
 
-    <div class="service-cards">
-      <div class="sc reveal delay-1"><div class="ic">🚿</div><h3>Bathrooms</h3><p>Full fit-out &amp; renovation</p></div>
-      <div class="sc reveal delay-2"><div class="ic">🔥</div><h3>Central Heating</h3><p>Installation &amp; upgrades</p></div>
-      <div class="sc reveal delay-3"><div class="ic">🚰</div><h3>Emergency</h3><p>Burst pipes &amp; leaks</p></div>
-      <div class="sc reveal delay-1"><div class="ic">🪠</div><h3>Blockages</h3><p>Drains &amp; waste pipes</p></div>
-      <div class="sc reveal delay-2"><div class="ic">🏠</div><h3>Kitchens</h3><p>Full plumbing fit-out</p></div>
-      <div class="sc reveal delay-3"><div class="ic">💧</div><h3>Cylinders</h3><p>Hot water systems</p></div>
+    <div class="sc-grid">
+      <div class="sc sa d1"><div class="ic">🚿</div><h3>Bathrooms</h3><p>Full fit-out &amp; renovation</p></div>
+      <div class="sc sa d2"><div class="ic">🔥</div><h3>Central Heating</h3><p>Install &amp; upgrades</p></div>
+      <div class="sc sa d3"><div class="ic">🚰</div><h3>Emergency</h3><p>Burst pipes &amp; leaks</p></div>
+      <div class="sc sa d1"><div class="ic">🪠</div><h3>Blockages</h3><p>Drains &amp; waste pipes</p></div>
+      <div class="sc sa d2"><div class="ic">🏠</div><h3>Kitchens</h3><p>Full plumbing fit-out</p></div>
+      <div class="sc sa d3"><div class="ic">💧</div><h3>Cylinders</h3><p>Hot water systems</p></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px">
+      <a class="btn-w" href="tel:07833264949" style="max-width:240px">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        Call: 07833 264949
+      </a>
+      <a class="btn-wa" href="https://wa.me/447833264949?text=Hi%20PB%20Services%2C%20I%20need%20a%20plumber." target="_blank" rel="noopener" style="max-width:240px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Phone or WhatsApp
+      </a>
     </div>
   </div>
-</div>
+</section>
 
-<!-- ══════════ PLUMBING SPLIT ══════════ -->
-<div class="split split--pale" id="plumbing" aria-label="Plumbing service detail">
-  <div class="split-img reveal-left">
-    <img
-      src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=700&q=80"
-      alt="Copper plumbing pipes and fittings"
-      width="700" height="400"
-      loading="lazy"
-    />
+<!-- ══════ PLUMBING SPLIT ══════ -->
+<div class="split split--pale">
+  <div class="split-vis vis-plumbing sal">
+    <div class="vis-icon">🔧</div>
+    <div class="vis-label">Plumbing</div>
+    <div class="vis-title">Always<br>Prepared</div>
   </div>
-  <div class="split-text reveal-right">
-    <div class="split-eyebrow">Plumbing</div>
+  <div class="split-txt sar">
+    <div class="spey">Plumbing</div>
     <h2>Always Prepared</h2>
-    <div class="sub-h">The most trusted name in the area</div>
+    <div class="sh">The most trusted name in the area</div>
     <p>Since its founding, Pb Services has been one of the most trusted names in the plumbing industry. We aim to complete your project as efficiently and as cost-effectively as possible.</p>
     <p>We can re-route and upgrade your current plumbing system and also add new branches to existing plumbing systems — all to the latest building regulations.</p>
     <a class="split-btn" href="tel:07833264949">📞 Call for a free quote →</a>
   </div>
 </div>
 
-<!-- ══════════ BATHROOM SPLIT ══════════ -->
-<div class="split split--green" aria-label="Bathroom installation detail">
-  <div class="split-text reveal-left">
-    <div class="split-eyebrow" style="color:rgba(255,255,255,0.7)">Bathroom, Toilet &amp; Kitchen</div>
+<!-- ══════ BATHROOM SPLIT ══════ -->
+<div class="split split--green">
+  <div class="split-txt sal">
+    <div class="spey" style="color:rgba(255,255,255,.65)">Bathroom, Toilet &amp; Kitchen</div>
     <h2>Attention to Detail</h2>
-    <div class="sub-h">Installed to the highest standard</div>
-    <p>We have the experience and skills necessary to tackle just about every type of job that comes our way. With Pb Services, clients know they're getting quality workmanship with meticulous attention to detail.</p>
+    <div class="sh">Installed to the highest standard</div>
+    <p>We have the experience and skills necessary to tackle just about every type of job that comes our way. With Pb Services, clients know they're getting quality workmanship and meticulous attention to detail.</p>
     <p>From a single tap replacement to a full bathroom renovation — every job gets the same dedication.</p>
-    <a class="split-btn" href="/contact">Get a free quote →</a>
+    <a class="split-btn" href="#quote">Get a free quote →</a>
   </div>
-  <div class="split-img reveal-right">
-    <img
-      src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=700&q=80"
-      alt="Modern bathroom installation with walk-in shower"
-      width="700" height="400"
-      loading="lazy"
-    />
+  <div class="split-vis vis-bathroom sar">
+    <div class="vis-icon">🚿</div>
+    <div class="vis-label">Bathroom &amp; Kitchen</div>
+    <div class="vis-title">Attention<br>to Detail</div>
   </div>
 </div>
 
-<!-- ══════════ CENTRAL HEATING SPLIT ══════════ -->
-<div class="split split--pale" id="heating" aria-label="Central heating service">
-  <div class="split-img reveal-left">
-    <img
-      src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=700&q=80"
-      alt="Central heating radiator in a warm living room"
-      width="700" height="400"
-      loading="lazy"
-    />
+<!-- ══════ CENTRAL HEATING SPLIT ══════ -->
+<div class="split split--pale">
+  <div class="split-vis vis-heating sal">
+    <div class="vis-icon">🔥</div>
+    <div class="vis-label">Central Heating</div>
+    <div class="vis-title">Thermal Comfort<br>for Your Home</div>
   </div>
-  <div class="split-text reveal-right">
-    <div class="split-eyebrow">Central Heating</div>
+  <div class="split-txt sar">
+    <div class="spey">Central Heating</div>
     <h2>Providing Thermal Comfort for You and Your Loved Ones</h2>
-    <div class="sub-h">Energy-efficient &amp; economical</div>
-    <p>Since we began, Pb Services has provided quality heating services. We are strong advocates of conservation — both with energy and your pocket.</p>
-    <p>We can install the most up-to-date central heating systems that will work as efficiently and economically as possible. We can also advise on getting the most out of your existing system, or upgrade it without a full replacement.</p>
+    <div class="sh">Energy-efficient &amp; economical</div>
+    <p>Pb Services has provided quality heating services since we began. We are strong advocates of conservation — both with energy and your pocket.</p>
+    <p>We can install the most up-to-date central heating systems. We can also advise on getting the most out of your existing system, or upgrade it without a full replacement.</p>
     <a class="split-btn" href="tel:07833264949">Get in touch today →</a>
   </div>
 </div>
 
-<!-- ══════════ WHY US ══════════ -->
-<section class="section section--alt" aria-labelledby="why-title">
-  <div class="container">
-    <h2 class="s-title reveal" id="why-title">Why South East London Trusts Pb Services</h2>
-    <p class="s-sub reveal delay-1">We strive for customer satisfaction on every single job.</p>
+<!-- ══════ WHY US ══════ -->
+<section class="sec sec--alt" aria-labelledby="why-h">
+  <div class="con">
+    <h2 class="st sa" id="why-h">Why South East London Trusts Pb Services</h2>
+    <p class="sb sa d1">We strive for customer satisfaction on every single job.</p>
     <div class="why-grid">
-      <div class="why-card reveal delay-1">
-        <div class="wic">🛡️</div>
-        <h3>Fully Insured</h3>
-        <p>Public liability insurance &amp; all trade certifications. Your home is fully protected on every job we undertake.</p>
-      </div>
-      <div class="why-card reveal delay-2">
-        <div class="wic">⭐</div>
-        <h3>5.0 Google Rating</h3>
-        <p>55 verified reviews from real SE London customers. Consistently top-rated across the borough.</p>
-      </div>
-      <div class="why-card reveal delay-3">
-        <div class="wic">💷</div>
-        <h3>Honest Pricing</h3>
-        <p>Free no-obligation quotes. Reasonably priced — you know the full cost before we start. No hidden fees.</p>
-      </div>
-      <div class="why-card reveal delay-1">
-        <div class="wic">📋</div>
-        <h3>Building Regulations</h3>
-        <p>All new installations are carried out to current building regulations. Certification provided.</p>
-      </div>
-      <div class="why-card reveal delay-2">
-        <div class="wic">⚡</div>
-        <h3>Quick &amp; Responsive</h3>
-        <p>We fit you in at short notice. Fast response for emergencies and flexible scheduling for planned work.</p>
-      </div>
-      <div class="why-card reveal delay-3">
-        <div class="wic">🧾</div>
-        <h3>Electronic Invoicing</h3>
-        <p>Professional, paperless invoicing for easy and hassle-free payment on every job.</p>
-      </div>
+      <div class="wc sa d1"><div class="wi">🛡️</div><h3>Fully Insured</h3><p>Public liability insurance &amp; all trade certifications. Your home is protected on every job.</p></div>
+      <div class="wc sa d2"><div class="wi">⭐</div><h3>5.0 Google Rating</h3><p>55 verified reviews from real SE London customers. Consistently top-rated.</p></div>
+      <div class="wc sa d3"><div class="wi">💷</div><h3>Honest Pricing</h3><p>Free no-obligation quotes. Reasonably priced — you know the full cost before we start.</p></div>
+      <div class="wc sa d1"><div class="wi">📋</div><h3>Building Regulations</h3><p>All new installations carried out to current building regulations. Certification provided.</p></div>
+      <div class="wc sa d2"><div class="wi">⚡</div><h3>Quick &amp; Responsive</h3><p>We fit you in at short notice. Fast emergency response, flexible scheduling for planned work.</p></div>
+      <div class="wc sa d3"><div class="wi">🧾</div><h3>Electronic Invoicing</h3><p>Professional, paperless invoicing for easy and hassle-free payment on every job.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ══════════ REVIEWS ══════════ -->
-<section class="section" id="reviews" aria-labelledby="reviews-title">
-  <div class="container">
-    <h2 class="s-title reveal" id="reviews-title">Customer Reviews</h2>
-    <p class="s-sub reveal delay-1">
-      <span style="color:#f9a825">★★★★★</span>&nbsp; 5.0 on Google · 55 reviews from SE London residents
-    </p>
-    <div class="reviews-grid">
-      <div class="rev-card reveal delay-1">
-        <div class="rev-stars">★★★★★</div>
-        <p class="rev-text">"Very happy with the work, which included a total overhaul of the old shower and plumbing system — very thorough and to a high standard. Would definitely recommend."</p>
-        <div class="rev-name">Jamie <span>— Brockley</span></div>
+<!-- ══════ REVIEWS ══════ -->
+<section class="sec" id="reviews" aria-labelledby="rev-h">
+  <div class="con">
+    <h2 class="st sa" id="rev-h">Customer Reviews</h2>
+    <p class="sb sa d1"><span style="color:#f9a825">★★★★★</span> &nbsp;5.0 on Google · 55 reviews from SE London residents</p>
+    <div class="rev-grid">
+      <div class="rc sa d1">
+        <div class="rc-s">★★★★★</div>
+        <p class="rc-t">"Very happy with the work, which included a total overhaul of the old shower and plumbing system — very thorough and to a high standard. Would definitely recommend."</p>
+        <div class="rc-n">Jamie <span>— Brockley</span></div>
       </div>
-      <div class="rev-card reveal delay-2">
-        <div class="rev-stars">★★★★★</div>
-        <p class="rev-text">"Phil is a brilliant plumber. He's trustworthy, diligent, has great attention to detail and is reasonably priced. It's a welcome relief to have finally found a plumber we know we can rely on."</p>
-        <div class="rev-name">Charlotte <span>— Forest Hill</span></div>
+      <div class="rc sa d2">
+        <div class="rc-s">★★★★★</div>
+        <p class="rc-t">"Phil is a brilliant plumber. He's trustworthy, diligent, has great attention to detail and is reasonably priced. It's a welcome relief to have finally found a plumber we know we can rely on."</p>
+        <div class="rc-n">Charlotte <span>— Forest Hill</span></div>
       </div>
-      <div class="rev-card reveal delay-3">
-        <div class="rev-stars">★★★★★</div>
-        <p class="rev-text">"Great service from start to finish. Super quick and responsive, fitting me in at short notice at a time that suited me. Very professional and friendly, easy payment via electronic invoicing. Wouldn't hesitate to use again."</p>
-        <div class="rev-name">Grant <span>— Catford</span></div>
+      <div class="rc sa d3">
+        <div class="rc-s">★★★★★</div>
+        <p class="rc-t">"Great service from start to finish. Super quick and responsive, fitting me in at short notice. Very professional and friendly, easy payment via electronic invoicing. Wouldn't hesitate to use again."</p>
+        <div class="rc-n">Grant <span>— Catford</span></div>
       </div>
     </div>
-    <div style="text-align:center; margin-top:28px;">
-      <a href="https://maps.app.goo.gl/QMQxqPtY9gGysAte8" target="_blank" rel="noopener"
-         style="display:inline-flex; align-items:center; gap:8px; background:var(--g2); color:#fff; padding:12px 22px; border-radius:var(--r); font-weight:700; font-size:0.88rem; transition:background 0.2s;"
-         onmouseover="this.style.background='var(--g1)'" onmouseout="this.style.background='var(--g2)'">
+    <div style="text-align:center;margin-top:28px">
+      <a href="https://maps.app.goo.gl/QMQxqPtY9gGysAte8" target="_blank" rel="noopener" class="btn-g" style="max-width:260px;margin:0 auto">
         📍 See All 55 Google Reviews
       </a>
     </div>
   </div>
 </section>
 
-<!-- ══════════ QUOTE FORM ══════════ -->
-<section class="section section--alt" id="quote" aria-labelledby="quote-title">
-  <div class="container">
-    <h2 class="s-title reveal" id="quote-title">Get a Free Quote</h2>
-    <p class="s-sub reveal delay-1">Fill in the form and we'll call you back. Or reach us directly on <a href="tel:07833264949" style="color:var(--g2); font-weight:700;">07833 264949</a>.</p>
-    <div class="form-card reveal delay-2">
+<!-- ══════ QUOTE FORM ══════ -->
+<section class="sec sec--alt" id="quote" aria-labelledby="quote-h">
+  <div class="con">
+    <h2 class="st sa" id="quote-h">Get a Free Quote</h2>
+    <p class="sb sa d1">Fill in the form and we'll call you back. Or reach us on <a href="tel:07833264949" style="color:var(--g2);font-weight:700">07833 264949</a>.</p>
+    <div class="fcard sa d2">
       <h3>🔧 Quick Quote Request</h3>
-      <form action="/contact" method="post" id="qform">
+      <form action="https://formspree.io/f/your-form-id" method="POST" id="qf">
         <div class="fg2">
-          <div class="fg"><label for="f-name">Name *</label><input type="text" id="f-name" name="name" placeholder="Your full name" required autocomplete="name" /></div>
-          <div class="fg"><label for="f-phone">Phone *</label><input type="tel" id="f-phone" name="phone" placeholder="07xxx xxxxxx" required autocomplete="tel" /></div>
+          <div class="fg"><label for="fn">Name *</label><input type="text" id="fn" name="name" placeholder="Your full name" required autocomplete="name"/></div>
+          <div class="fg"><label for="fp">Phone *</label><input type="tel" id="fp" name="phone" placeholder="07xxx xxxxxx" required autocomplete="tel"/></div>
         </div>
         <div class="fg2">
-          <div class="fg"><label for="f-email">Email</label><input type="email" id="f-email" name="email" placeholder="your@email.com" autocomplete="email" /></div>
-          <div class="fg"><label for="f-postcode">Postcode *</label><input type="text" id="f-postcode" name="postcode" placeholder="e.g. SE4 1AB" required autocomplete="postal-code" /></div>
+          <div class="fg"><label for="fe">Email</label><input type="email" id="fe" name="email" placeholder="your@email.com" autocomplete="email"/></div>
+          <div class="fg"><label for="fpc">Postcode *</label><input type="text" id="fpc" name="postcode" placeholder="e.g. SE4 1AB" required autocomplete="postal-code"/></div>
         </div>
         <div class="fg2">
           <div class="fg">
-            <label for="f-service">Type of Job *</label>
-            <select id="f-service" name="service" required>
+            <label for="fs">Type of Job *</label>
+            <select id="fs" name="service" required>
               <option value="" disabled selected>Select a service…</option>
               <option>Emergency — Burst Pipe / Leak</option>
               <option>Blocked Drain / Waste Pipe</option>
@@ -1152,69 +886,72 @@
               <option>Other</option>
             </select>
           </div>
-          <div class="fg"><label for="f-address">Address</label><input type="text" id="f-address" name="address" placeholder="Property address" autocomplete="street-address" /></div>
+          <div class="fg"><label for="fa">Address</label><input type="text" id="fa" name="address" placeholder="Property address" autocomplete="street-address"/></div>
         </div>
-        <div class="fg"><label for="f-msg">Tell us more (optional)</label><textarea id="f-msg" name="message" placeholder="Briefly describe the problem or job…"></textarea></div>
-        <button type="submit" class="btn-sub">✉️ Send Request — We'll Call You Back</button>
-        <p class="form-note">🔒 Your details are never shared. We typically reply within 30 minutes.</p>
+        <div class="fg"><label for="fm">Tell us more (optional)</label><textarea id="fm" name="message" placeholder="Briefly describe the problem or job…"></textarea></div>
+        <button type="submit" class="bsub">✉️ Send Request — We'll Call You Back</button>
+        <p class="fnote">🔒 Your details are never shared. We typically reply within 30 minutes.</p>
       </form>
     </div>
   </div>
 </section>
 
-<!-- ══════════ AREAS ══════════ -->
-<section class="section" aria-labelledby="areas-title">
-  <div class="container">
-    <h2 class="s-title reveal" id="areas-title">Areas We Cover</h2>
-    <p class="s-sub reveal delay-1">Based in South East London — fast response times across all SE postcodes.</p>
-    <div class="areas-wrap reveal delay-2">
-      <span class="achip">Brockley SE4</span>
-      <span class="achip">Deptford SE8</span>
-      <span class="achip">Greenwich SE10</span>
-      <span class="achip">New Cross SE14</span>
-      <span class="achip">Peckham SE15</span>
-      <span class="achip">Forest Hill SE23</span>
-      <span class="achip">Catford SE6</span>
-      <span class="achip">Lewisham SE13</span>
-      <span class="achip">Dulwich SE21/22</span>
-      <span class="achip">Bermondsey SE1</span>
-      <span class="achip">Blackheath SE3</span>
-      <span class="achip">Hither Green SE13</span>
-      <span class="achip">Sydenham SE26</span>
-      <span class="achip">Woolwich SE18</span>
-      <span class="achip">Eltham SE9</span>
-      <span class="achip">Honor Oak SE23</span>
+<!-- ══════ AREAS ══════ -->
+<section class="sec" aria-labelledby="areas-h">
+  <div class="con">
+    <h2 class="st sa" id="areas-h">Areas We Cover</h2>
+    <p class="sb sa d1">Based in South East London — fast response times across all SE postcodes.</p>
+    <div class="areas sa d2">
+      <span class="ac">Brockley SE4</span>
+      <span class="ac">Deptford SE8</span>
+      <span class="ac">Greenwich SE10</span>
+      <span class="ac">New Cross SE14</span>
+      <span class="ac">Peckham SE15</span>
+      <span class="ac">Forest Hill SE23</span>
+      <span class="ac">Catford SE6</span>
+      <span class="ac">Lewisham SE13</span>
+      <span class="ac">Dulwich SE21/22</span>
+      <span class="ac">Bermondsey SE1</span>
+      <span class="ac">Blackheath SE3</span>
+      <span class="ac">Hither Green SE13</span>
+      <span class="ac">Sydenham SE26</span>
+      <span class="ac">Woolwich SE18</span>
+      <span class="ac">Eltham SE9</span>
+      <span class="ac">Honor Oak SE23</span>
     </div>
   </div>
 </section>
 
-<!-- ══════════ FINAL CTA ══════════ -->
-<div class="cta-banner">
-  <h2 class="reveal">Got a Plumbing Problem?</h2>
-  <p class="reveal delay-1">Call or WhatsApp Phil directly — free quote, fast response, no call-out fee. Friendly, polite, and always on time.</p>
-  <div class="cta-btns reveal delay-2">
-    <a class="btn-call" href="tel:07833264949">📞 07833 264949</a>
-    <a class="btn-wa" href="https://wa.me/447833264949?text=Hi%20PB%20Services%2C%20I%20need%20a%20plumber." target="_blank" rel="noopener">
-      <svg class="wa-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+<!-- ══════ FINAL CTA ══════ -->
+<div class="fcta">
+  <h2 class="sa">Got a Plumbing Problem?</h2>
+  <p class="sa d1">Call or WhatsApp Phil directly — free quote, fast response, no call-out fee.</p>
+  <div class="fcta-btns sa d2">
+    <a class="btn-w" href="tel:07833264949" style="max-width:240px">
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      07833 264949
+    </a>
+    <a class="btn-wa" href="https://wa.me/447833264949?text=Hi%20PB%20Services%2C%20I%20need%20a%20plumber." target="_blank" rel="noopener" style="max-width:240px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       Phone or WhatsApp
     </a>
     <a href="mailto:info@pb-services.uk"
-       style="background:rgba(255,255,255,0.12); border:2px solid rgba(255,255,255,0.3); color:#fff; padding:14px 22px; border-radius:var(--r); font-weight:700; font-size:0.92rem; display:inline-flex; align-items:center; gap:6px; transition:background 0.2s;"
-       onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">
+       style="background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);color:#fff;padding:14px 22px;border-radius:var(--r);font-weight:700;font-size:.92rem;display:inline-flex;align-items:center;gap:6px;transition:background .2s;font-family:var(--f)"
+       onmouseover="this.style.background='rgba(255,255,255,.22)'" onmouseout="this.style.background='rgba(255,255,255,.12)'">
       ✉️ Email Us
     </a>
   </div>
 </div>
 
-<!-- ══════════ FOOTER ══════════ -->
+<!-- ══════ FOOTER ══════ -->
 <footer id="contact">
-  <div class="footer-inner">
+  <div class="fi">
     <div>
       <h4>Pb Services</h4>
-      <p style="margin-bottom:12px;">Commercial &amp; domestic plumbing and heating across South East London.</p>
+      <p style="margin-bottom:12px">Commercial &amp; domestic plumbing and heating across South East London.</p>
       <p><a href="tel:07833264949">07833 264949</a></p>
-      <p style="margin-top:6px;"><a href="mailto:info@pb-services.uk">info@pb-services.uk</a></p>
-      <div style="margin-top:14px; display:flex; gap:12px;">
+      <p style="margin-top:6px"><a href="mailto:info@pb-services.uk">info@pb-services.uk</a></p>
+      <div style="margin-top:14px;display:flex;gap:12px">
         <a href="https://www.facebook.com/pbplumbingservices247/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://maps.app.goo.gl/QMQxqPtY9gGysAte8" target="_blank" rel="noopener">Google Maps</a>
       </div>
@@ -1222,74 +959,87 @@
     <div>
       <h4>Quick Links</h4>
       <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/services">Services</a></li>
-        <li><a href="/projects">Projects</a></li>
-        <li><a href="/contact">Contact</a></li>
-        <li><a href="/contact">Get a Quote</a></li>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#quote">Get a Quote</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
     <div>
       <h4>Services</h4>
       <ul>
-        <li><a href="/services">Bathroom Installations</a></li>
-        <li><a href="/services">Central Heating</a></li>
-        <li><a href="/services">Emergency Plumbing</a></li>
-        <li><a href="/services">Blocked Drains</a></li>
-        <li><a href="/services">Kitchen Plumbing</a></li>
-        <li><a href="/services">Hot Water Cylinders</a></li>
+        <li><a href="#services">Bathroom Installations</a></li>
+        <li><a href="#services">Central Heating</a></li>
+        <li><a href="#services">Emergency Plumbing</a></li>
+        <li><a href="#services">Blocked Drains</a></li>
+        <li><a href="#services">Kitchen Plumbing</a></li>
+        <li><a href="#services">Hot Water Cylinders</a></li>
       </ul>
     </div>
   </div>
-  <div class="footer-bottom">
+  <div class="fb">
     <p>© 2026 Pb Plumbing Services Ltd · All rights reserved · South East London</p>
-    <p style="margin-top:6px;">Serving Brockley, Greenwich, Lewisham, Peckham, Forest Hill, Catford, Dulwich, Bermondsey, Blackheath &amp; all SE London postcodes.</p>
+    <p style="margin-top:6px">Serving Brockley, Greenwich, Lewisham, Peckham, Forest Hill, Catford, Dulwich, Bermondsey, Blackheath &amp; all SE London postcodes.</p>
   </div>
 </footer>
 
-<!-- Floating WA -->
-<a class="float-wa" href="https://wa.me/447833264949?text=Hi%20PB%20Services%2C%20I%20need%20a%20plumber." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<!-- Floating WA (desktop) -->
+<a class="fwa" href="https://wa.me/447833264949?text=Hi%20PB%20Services%2C%20I%20need%20a%20plumber." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
 <!-- Sticky mobile bar -->
-<div class="sticky-bar" role="complementary" aria-label="Quick contact">
-  <a class="s-call" href="tel:07833264949">📞 Call Now</a>
-  <a class="s-wa" href="https://wa.me/447833264949?text=Hi%20PB%20Services%2C%20I%20need%20a%20plumber." target="_blank" rel="noopener">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+<div class="sbar" role="complementary" aria-label="Quick contact">
+  <a class="scall" href="tel:07833264949">
+    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+    Call Now
+  </a>
+  <a class="swa" href="https://wa.me/447833264949?text=Hi%20PB%20Services%2C%20I%20need%20a%20plumber." target="_blank" rel="noopener">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     WhatsApp
   </a>
 </div>
 
 <script>
-  // ── Hamburger toggle ──
-  const ham = document.getElementById('ham');
-  const mob = document.getElementById('mob-menu');
-  ham.addEventListener('click', () => {
-    const open = mob.classList.toggle('open');
-    ham.classList.toggle('open', open);
-    ham.setAttribute('aria-expanded', open);
-    mob.setAttribute('aria-hidden', !open);
+  /* ── Hamburger ── */
+  function closeMob(){
+    document.getElementById('mmenu').classList.remove('open');
+    document.getElementById('ham').classList.remove('open');
+    document.getElementById('ham').setAttribute('aria-expanded','false');
+  }
+  document.getElementById('ham').addEventListener('click', function(){
+    const open = document.getElementById('mmenu').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
   });
-  // Close on link click
-  mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    mob.classList.remove('open');
-    ham.classList.remove('open');
-    ham.setAttribute('aria-expanded', false);
-  }));
 
-  // ── Scroll-reveal ──
-  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  revealEls.forEach(el => io.observe(el));
+  /* ── Scroll animations ──
+     CRITICAL: elements are ALWAYS visible (no opacity:0 default).
+     JS only adds a subtle slide animation when elements enter view.
+     If JS fails or IO never fires, content remains 100% visible. */
+  const els = document.querySelectorAll('.sa,.sal,.sar');
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          const el = e.target;
+          // Add appropriate animation class based on which type it is
+          if(el.classList.contains('sal')) el.classList.add('anim');
+          else if(el.classList.contains('sar')) el.classList.add('anim');
+          else el.classList.add('anim');
+          io.unobserve(el);
+        }
+      });
+    }, {threshold: 0, rootMargin: '0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  }
+  /* Fallback: if anything somehow still needs triggering after 1s */
+  setTimeout(function(){
+    els.forEach(function(el){ el.classList.add('anim'); });
+  }, 1000);
 </script>
 
 </body>
